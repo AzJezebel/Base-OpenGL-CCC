@@ -1,0 +1,14 @@
+{
+  "name": "Flame",
+  "model": "models/flame.obj",
+  "solid": false,
+  "lamp": {
+    "color": [1.0, 0.55, 0.24],
+    "intensity": 0.85,
+    "range": 12.0,
+    "direction": [0.35, 1.0, 0.0],
+    "angle": 300.0,
+    "flicker": 0.16,
+    "glow": true
+  }
+}

@@ -1,0 +1,4 @@
+newmtl Crate
+Kd 1.0 1.0 1.0
+Ns 16
+map_Kd ../textures/crate.png

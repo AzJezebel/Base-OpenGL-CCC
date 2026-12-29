@@ -1,0 +1,14 @@
+{
+  "name": "Roof",
+  "model": "models/roof.obj",
+  "texture": "textures/wood/roof_1_dark_planks.png",
+  "solid": false,
+  "customImage": {
+    "slot": "roof",
+    "label": "Roof texture",
+    "prompt": "",
+    "isPicture": false,
+    "proportions": 0.0,
+    "choices": "textures/wood/roof_"
+  }
+}

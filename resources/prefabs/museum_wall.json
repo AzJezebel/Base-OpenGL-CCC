@@ -1,0 +1,15 @@
+{
+  "name": "Museum wall",
+  "model": "cube",
+  "scale": [0.3, 6.0, 6.0],
+  "texture": "textures/wood/wall_1_panels.png",
+  "tiling": 3.0,
+  "customImage": {
+    "slot": "wall",
+    "label": "Wall texture",
+    "prompt": "",
+    "isPicture": false,
+    "proportions": 0.0,
+    "choices": "textures/wood/wall_"
+  }
+}

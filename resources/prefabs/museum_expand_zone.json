@@ -1,0 +1,10 @@
+{
+  "name": "Expand zone",
+  "model": "cube",
+  "scale": [6.0, 3.0, 1.8],
+  "color": [0.4, 0.7, 1.0],
+  "expandZone": {
+    "prompt": "Expand the room",
+    "maximum": 20
+  }
+}

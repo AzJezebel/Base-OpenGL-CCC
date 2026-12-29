@@ -1,0 +1,7 @@
+{
+  "name": "Platform",
+  "model": "cube",
+  "scale": [3.0, 0.5, 3.0],
+  "color": [0.45, 0.6, 0.5],
+  "grid": true
+}

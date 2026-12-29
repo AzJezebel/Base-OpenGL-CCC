@@ -1,0 +1,114 @@
+{
+  "styles": [
+    {
+      "name": "Old library",
+      "images": {
+        "wall": "textures/wood/wall_1_panels.png",
+        "floor": "textures/wood/floor_1_herringbone.png",
+        "roof": "textures/wood/roof_1_dark_planks.png",
+        "column": "textures/wood/column_1_panels.png",
+        "frame": "textures/wood/frame_1_gilded_leaves.png"
+      }
+    },
+    {
+      "name": "Old vines",
+      "images": {
+        "wall": "textures/wood/wall_9_old_vines.png",
+        "floor": "textures/wood/floor_1_herringbone.png",
+        "roof": "textures/wood/roof_9_old_vines.png",
+        "column": "textures/wood/column_9_old_vines.png",
+        "frame": "textures/wood/frame_2_dark_walnut.png"
+      }
+    },
+    {
+      "name": "Dusty manor",
+      "images": {
+        "wall": "textures/wood/wall_1_panels.png",
+        "floor": "textures/wood/floor_2_planks.png",
+        "roof": "textures/wood/roof_1_dark_planks.png",
+        "column": "textures/wood/column_2_fluted.png",
+        "frame": "textures/wood/frame_2_dark_walnut.png"
+      }
+    },
+    {
+      "name": "Old attic",
+      "images": {
+        "wall": "textures/wood/wall_2_planks.png",
+        "floor": "textures/wood/floor_2_planks.png",
+        "roof": "textures/wood/roof_3_diagonal.png",
+        "column": "textures/wood/column_1_panels.png",
+        "frame": "textures/wood/frame_3_twisted_oak.png"
+      }
+    },
+    {
+      "name": "Red salon",
+      "images": {
+        "wall": "textures/wood/wall_1_panels.png",
+        "floor": "textures/wood/floor_3_parquet.png",
+        "roof": "textures/wood/roof_1_dark_planks.png",
+        "column": "textures/wood/column_3_twisted.png",
+        "frame": "textures/wood/frame_1_gilded_leaves.png"
+      }
+    },
+    {
+      "name": "Hunting lodge",
+      "images": {
+        "wall": "textures/wood/wall_3_boards.png",
+        "floor": "textures/wood/floor_2_planks.png",
+        "roof": "textures/wood/roof_2_wide_oak.png",
+        "column": "textures/wood/column_2_fluted.png",
+        "frame": "textures/wood/frame_3_twisted_oak.png"
+      }
+    },
+    {
+      "name": "Stone keep",
+      "images": {
+        "wall": "textures/wood/wall_4_stone_keep.png",
+        "floor": "textures/wood/floor_4_stone_keep.png",
+        "roof": "textures/wood/roof_4_stone_keep.png",
+        "column": "textures/wood/column_4_stone_keep.png",
+        "frame": "textures/wood/frame_4_stone_keep.png"
+      }
+    },
+    {
+      "name": "Sandstone hall",
+      "images": {
+        "wall": "textures/wood/wall_5_sandstone_hall.png",
+        "floor": "textures/wood/floor_5_sandstone_hall.png",
+        "roof": "textures/wood/roof_5_sandstone_hall.png",
+        "column": "textures/wood/column_5_sandstone_hall.png",
+        "frame": "textures/wood/frame_5_sandstone_hall.png"
+      }
+    },
+    {
+      "name": "Frost manor",
+      "images": {
+        "wall": "textures/wood/wall_6_frost_manor.png",
+        "floor": "textures/wood/floor_6_frost_manor.png",
+        "roof": "textures/wood/roof_6_frost_manor.png",
+        "column": "textures/wood/column_6_frost_manor.png",
+        "frame": "textures/wood/frame_6_frost_manor.png"
+      }
+    },
+    {
+      "name": "Royal salon",
+      "images": {
+        "wall": "textures/wood/wall_7_royal_salon.png",
+        "floor": "textures/wood/floor_7_royal_salon.png",
+        "roof": "textures/wood/roof_7_royal_salon.png",
+        "column": "textures/wood/column_7_royal_salon.png",
+        "frame": "textures/wood/frame_7_royal_salon.png"
+      }
+    },
+    {
+      "name": "Forest library",
+      "images": {
+        "wall": "textures/wood/wall_8_forest_library.png",
+        "floor": "textures/wood/floor_8_forest_library.png",
+        "roof": "textures/wood/roof_8_forest_library.png",
+        "column": "textures/wood/column_8_forest_library.png",
+        "frame": "textures/wood/frame_8_forest_library.png"
+      }
+    }
+  ]
+}

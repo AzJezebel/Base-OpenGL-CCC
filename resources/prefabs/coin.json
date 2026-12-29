@@ -1,0 +1,9 @@
+{
+  "name": "Coin",
+  "model": "models/coin.obj",
+  "scale": [0.6, 0.6, 0.6],
+  "collectible": {
+    "kind": "coin",
+    "value": 1
+  }
+}

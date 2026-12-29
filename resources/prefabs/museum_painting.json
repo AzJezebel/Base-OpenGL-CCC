@@ -1,0 +1,22 @@
+{
+  "id": "painting",
+  "name": "Painting",
+  "model": "cube",
+  "scale": [0.02, 2.1, 2.4],
+  "color": [0.8, 0.79, 0.75],
+  "solid": false,
+  "customImage": {
+    "slot": "",
+    "label": "Painting",
+    "prompt": "Change the picture",
+    "isPicture": true,
+    "proportions": 0.0,
+    "choices": ""
+  },
+  "adjustableHeight": {
+    "slot": "frames",
+    "label": "Frame height",
+    "minimum": 1.7,
+    "maximum": 4.6
+  }
+}

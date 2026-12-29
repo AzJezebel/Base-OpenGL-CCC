@@ -1,0 +1,7 @@
+newmtl Brass
+Kd 0.55 0.38 0.14
+Ns 60
+
+newmtl Wax
+Kd 0.93 0.86 0.70
+Ns 10

@@ -1,0 +1,9 @@
+{
+  "name": "Kill zone",
+  "model": "cube",
+  "scale": [5.0, 1.0, 5.0],
+  "color": [1.0, 0.25, 0.2],
+  "trigger": {
+    "type": "kill"
+  }
+}

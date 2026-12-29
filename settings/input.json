@@ -1,0 +1,48 @@
+{
+  "version": 2,
+  "mouseSensitivity": 0.673,
+  "bindings": {
+    "global": {
+      "togglePlay": ["F3"],
+      "toggleWireframe": ["F1"],
+      "togglePanels": ["F2"],
+      "toggleRetro": ["F4"],
+      "reloadShaders": ["F5"],
+      "toggleFullscreen": ["F11"]
+    },
+    "editor": {
+      "flyForward": ["W"],
+      "flyBackward": ["S"],
+      "flyLeft": ["A"],
+      "flyRight": ["D"],
+      "flyUp": ["E"],
+      "flyDown": ["Q"],
+      "look": ["MouseRight"],
+      "zoomIn": ["ScrollUp"],
+      "zoomOut": ["ScrollDown"],
+      "saveScene": ["Ctrl+S"],
+      "quit": ["Escape"]
+    },
+    "game": {
+      "moveForward": ["W"],
+      "moveBackward": ["S"],
+      "moveLeft": ["A"],
+      "moveRight": ["D"],
+      "jump": ["Space", "ScrollUp", "ScrollDown"],
+      "crouch": ["LeftCtrl", "C"],
+      "walk": ["LeftAlt"],
+      "sprint": ["LeftShift"],
+      "use": ["E"],
+      "respawn": ["R"],
+      "freeMouse": ["Tab"],
+      "captureMouse": ["MouseLeft"],
+      "lookAround": ["MouseRight"],
+      "editRoom": ["P"],
+      "pause": ["Escape"]
+    },
+    "menu": {
+      "back": ["Escape"],
+      "restart": ["R"]
+    }
+  }
+}

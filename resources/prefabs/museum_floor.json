@@ -1,0 +1,15 @@
+{
+  "name": "Museum floor",
+  "model": "cube",
+  "scale": [9.0, 0.2, 6.0],
+  "texture": "textures/wood/floor_1_herringbone.png",
+  "tiling": 3.0,
+  "customImage": {
+    "slot": "floor",
+    "label": "Floor texture",
+    "prompt": "",
+    "isPicture": false,
+    "proportions": 0.0,
+    "choices": "textures/wood/floor_"
+  }
+}

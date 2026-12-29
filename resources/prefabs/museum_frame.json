@@ -1,0 +1,27 @@
+{
+  "name": "Frame",
+  "model": "models/frame.obj",
+  "texture": "textures/wood/frame_1_gilded_leaves.png",
+  "solid": false,
+  "customImage": {
+    "slot": "frame",
+    "label": "Frame texture",
+    "prompt": "",
+    "isPicture": false,
+    "proportions": 8.0,
+    "choices": "textures/wood/frame_"
+  },
+  "nameplate": {
+    "label": "Nameplate",
+    "prompt": "Write the name"
+  },
+  "adjustableHeight": {
+    "slot": "frames",
+    "label": "Frame height",
+    "minimum": 1.7,
+    "maximum": 4.6
+  },
+  "fitPicture": {
+    "distance": 0.5
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Sword",
+  "model": "models/sword.obj",
+  "rotation": [0.0, 0.0, 180.0],
+  "solid": false,
+  "hover": {
+    "height": 0.12,
+    "duration": 4.0
+  }
+}

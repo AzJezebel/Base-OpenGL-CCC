@@ -1,0 +1,1 @@
+{"name": "Column", "model": "models/column.obj", "texture": "textures/wood/column_1_panels.png", "customImage": {"slot": "column", "label": "Column texture", "prompt": "", "isPicture": false, "proportions": 0.3333, "choices": "textures/wood/column_"}, "bookshelf": {"label": "Books", "prompt": "Write the titles"}}

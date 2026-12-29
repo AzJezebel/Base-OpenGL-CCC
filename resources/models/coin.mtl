@@ -1,0 +1,7 @@
+newmtl Gold
+Kd 1.0 0.76 0.18
+Ns 48
+
+newmtl DarkGold
+Kd 0.8 0.52 0.1
+Ns 48

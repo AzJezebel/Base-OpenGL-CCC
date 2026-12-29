@@ -1,0 +1,33 @@
+{
+  "tickRate": 128,
+  "fov": 90.0,
+  "movement": {
+    "maxSpeed": 4.5,
+    "walkFactor": 0.52,
+    "sprintFactor": 1.4,
+    "crouchFactor": 0.34,
+    "groundAccel": 5.5,
+    "friction": 5.2,
+    "stopSpeed": 2.032,
+    "airAccel": 12.0,
+    "airSpeedCap": 0.762,
+    "gravity": 24.304,
+    "jumpSpeed": 7.6708,
+    "stepHeight": 0.4572,
+    "strictBhop": false,
+    "autoBhop": true,
+    "strictSpeedLimit": 1.1,
+    "landingFatigue": 0.2,
+    "fatigueDuration": 0.4
+  },
+  "camera": {
+    "dynamic": true,
+    "landingDip": 0.2,
+    "bobHeight": 0.025,
+    "bobStride": 4.669,
+    "strafeRoll": 0.6,
+    "speedFov": 10.0,
+    "sprintFov": 10.0
+  },
+  "mouseSensitivity": 0.673
+}

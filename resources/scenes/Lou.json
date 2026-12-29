@@ -1,0 +1,856 @@
+{
+  "version": 1,
+  "name": "Museum",
+  "spawn": {
+    "position": [0.0, 0.0, 8.4],
+    "yaw": -90.0
+  },
+  "killHeight": -30.0,
+  "background": [0.07, 0.09, 0.16],
+  "light": {
+    "direction": [0.15, -1.0, -0.35],
+    "color": [0.72, 0.82, 1.0],
+    "ambient": 0.33,
+    "diffuse": 0.18,
+    "specular": 0.04
+  },
+  "settings": {
+    "tickRate": 128,
+    "fov": 90.0,
+    "showSpeed": false,
+    "crosshair": {
+      "shape": "dot",
+      "size": 5.0,
+      "thickness": 2.0,
+      "gap": 8.0,
+      "color": [1.0, 1.0, 1.0],
+      "opacity": 0.6,
+      "outline": true
+    },
+    "footsteps": {
+      "file": "sounds/Walk_on_wood.mp3",
+      "volume": 0.5,
+      "pitchVariation": 0.05,
+      "followSpeed": true
+    },
+    "movement": {
+      "maxSpeed": 4.5,
+      "walkFactor": 0.52,
+      "sprintFactor": 1.4,
+      "crouchFactor": 0.34,
+      "groundAccel": 5.5,
+      "friction": 5.2,
+      "stopSpeed": 2.032,
+      "airAccel": 12.0,
+      "airSpeedCap": 0.762,
+      "gravity": 24.304,
+      "jumpSpeed": 7.6708,
+      "stepHeight": 0.4572,
+      "strictBhop": false,
+      "autoBhop": true,
+      "strictSpeedLimit": 1.1,
+      "landingFatigue": 0.2,
+      "fatigueDuration": 0.4
+    },
+    "camera": {
+      "dynamic": true,
+      "landingDip": 0.2,
+      "bobHeight": 0.025,
+      "bobStride": 4.669,
+      "strafeRoll": 0.6,
+      "speedFov": 10.0,
+      "sprintFov": 10.0
+    },
+    "retro": {
+      "enabled": true,
+      "lowResolution": true,
+      "lines": 512,
+      "colorLoss": true,
+      "colorLevels": 48,
+      "dithering": true,
+      "ditherStrength": 0.677,
+      "bloom": true,
+      "bloomThreshold": 0.38,
+      "bloomIntensity": 1.1,
+      "bloomSize": 5,
+      "lampGlow": 7.0,
+      "lens": true,
+      "lensFocus": 10.125,
+      "lensStrength": 0.871,
+      "grading": true,
+      "saturation": 1.2,
+      "contrast": 1.12,
+      "vignette": 0.694,
+      "interlacing": false,
+      "interlacingIntensity": 0.35,
+      "tvBlur": false,
+      "tvBlurIntensity": 0.4,
+      "textureLoss": false,
+      "textureSize": 128,
+      "textureColors": 16,
+      "mipBias": -0.5,
+      "pixelTextures": true,
+      "vertexLighting": false,
+      "fog": true,
+      "fogStart": 5.769,
+      "fogEnd": 69.568,
+      "fogIntensity": 0.873,
+      "wobble": false,
+      "wobbleSize": 2.0,
+      "textureWarp": false,
+      "textureWarpAmount": 1.0
+    }
+  },
+  "objects": [
+    {
+      "prefab": "museum_floor",
+      "name": "Block 1: floor",
+      "position": [0.0, -0.1, -3.0]
+    },
+    {
+      "prefab": "museum_roof",
+      "name": "Block 1: roof",
+      "position": [0.0, 6.0, -3.0]
+    },
+    {
+      "prefab": "museum_wall",
+      "name": "Block 1: wall west",
+      "position": [-4.65, 3.0, -3.0]
+    },
+    {
+      "prefab": "museum_frame",
+      "id": "block_1_frame_west",
+      "name": "Block 1: frame west",
+      "position": [-4.5, 2.5, -3.0]
+    },
+    {
+      "prefab": "museum_backing",
+      "name": "Block 1: backing west",
+      "position": [-4.485, 2.5, -3.0]
+    },
+    {
+      "prefab": "museum_painting",
+      "id": "painting_1_west",
+      "name": "Block 1: painting west",
+      "position": [-4.465, 2.5, -3.0]
+    },
+    {
+      "prefab": "museum_wall",
+      "name": "Block 1: wall east",
+      "position": [4.65, 3.0, -3.0]
+    },
+    {
+      "prefab": "museum_frame",
+      "id": "block_1_frame_east",
+      "name": "Block 1: frame east",
+      "position": [4.5, 2.5, -3.0]
+    },
+    {
+      "prefab": "museum_backing",
+      "name": "Block 1: backing east",
+      "position": [4.485, 2.5, -3.0]
+    },
+    {
+      "prefab": "museum_painting",
+      "id": "painting_1_east",
+      "name": "Block 1: painting east",
+      "position": [4.465, 2.5, -3.0]
+    },
+    {
+      "prefab": "museum_floor",
+      "name": "Block 2: floor",
+      "position": [0.0, -0.1, -9.0]
+    },
+    {
+      "prefab": "museum_roof",
+      "name": "Block 2: roof",
+      "position": [0.0, 6.0, -9.0]
+    },
+    {
+      "prefab": "museum_wall",
+      "name": "Block 2: wall west",
+      "position": [-4.65, 3.0, -9.0]
+    },
+    {
+      "prefab": "museum_frame",
+      "id": "block_2_frame_west",
+      "name": "Block 2: frame west",
+      "position": [-4.5, 2.5, -9.0]
+    },
+    {
+      "prefab": "museum_backing",
+      "name": "Block 2: backing west",
+      "position": [-4.485, 2.5, -9.0]
+    },
+    {
+      "prefab": "museum_painting",
+      "id": "painting_2_west",
+      "name": "Block 2: painting west",
+      "position": [-4.465, 2.5, -9.0]
+    },
+    {
+      "prefab": "museum_wall",
+      "name": "Block 2: wall east",
+      "position": [4.65, 3.0, -9.0]
+    },
+    {
+      "prefab": "museum_frame",
+      "id": "block_2_frame_east",
+      "name": "Block 2: frame east",
+      "position": [4.5, 2.5, -9.0]
+    },
+    {
+      "prefab": "museum_backing",
+      "name": "Block 2: backing east",
+      "position": [4.485, 2.5, -9.0]
+    },
+    {
+      "prefab": "museum_painting",
+      "id": "painting_2_east",
+      "name": "Block 2: painting east",
+      "position": [4.465, 2.5, -9.0]
+    },
+    {
+      "prefab": "museum_floor",
+      "name": "Block 3: floor",
+      "position": [0.0, -0.1, -15.0],
+      "repeat": {
+        "role": "copy",
+        "step": [0.0, 0.0, -6.0],
+        "every": 1
+      }
+    },
+    {
+      "prefab": "museum_roof",
+      "name": "Block 3: roof",
+      "position": [0.0, 6.0, -15.0],
+      "repeat": {
+        "role": "copy",
+        "step": [0.0, 0.0, -6.0],
+        "every": 1
+      }
+    },
+    {
+      "prefab": "museum_wall",
+      "name": "Block 3: wall west",
+      "position": [-4.65, 3.0, -15.0],
+      "repeat": {
+        "role": "copy",
+        "step": [0.0, 0.0, -6.0],
+        "every": 1
+      }
+    },
+    {
+      "prefab": "museum_frame",
+      "id": "block_3_frame_west",
+      "name": "Block 3: frame west",
+      "position": [-4.5, 2.5, -15.0],
+      "repeat": {
+        "role": "copy",
+        "step": [0.0, 0.0, -6.0],
+        "every": 1
+      }
+    },
+    {
+      "prefab": "museum_backing",
+      "name": "Block 3: backing west",
+      "position": [-4.485, 2.5, -15.0],
+      "repeat": {
+        "role": "copy",
+        "step": [0.0, 0.0, -6.0],
+        "every": 1
+      }
+    },
+    {
+      "prefab": "museum_painting",
+      "id": "painting_3_west",
+      "name": "Block 3: painting west",
+      "position": [-4.465, 2.5, -15.0],
+      "repeat": {
+        "role": "copy",
+        "step": [0.0, 0.0, -6.0],
+        "every": 1
+      }
+    },
+    {
+      "prefab": "museum_wall",
+      "name": "Block 3: wall east",
+      "position": [4.65, 3.0, -15.0],
+      "repeat": {
+        "role": "copy",
+        "step": [0.0, 0.0, -6.0],
+        "every": 1
+      }
+    },
+    {
+      "prefab": "museum_frame",
+      "id": "block_3_frame_east",
+      "name": "Block 3: frame east",
+      "position": [4.5, 2.5, -15.0],
+      "repeat": {
+        "role": "copy",
+        "step": [0.0, 0.0, -6.0],
+        "every": 1
+      }
+    },
+    {
+      "prefab": "museum_backing",
+      "name": "Block 3: backing east",
+      "position": [4.485, 2.5, -15.0],
+      "repeat": {
+        "role": "copy",
+        "step": [0.0, 0.0, -6.0],
+        "every": 1
+      }
+    },
+    {
+      "prefab": "museum_painting",
+      "id": "painting_3_east",
+      "name": "Block 3: painting east",
+      "position": [4.465, 2.5, -15.0],
+      "repeat": {
+        "role": "copy",
+        "step": [0.0, 0.0, -6.0],
+        "every": 1
+      }
+    },
+    {
+      "prefab": "museum_floor",
+      "name": "Entrance 1: floor",
+      "position": [0.0, -0.1, 3.0]
+    },
+    {
+      "prefab": "museum_roof",
+      "name": "Entrance 1: roof",
+      "position": [0.0, 6.0, 3.0]
+    },
+    {
+      "prefab": "museum_wall",
+      "name": "Entrance 1: wall west",
+      "position": [-4.65, 3.0, 3.0]
+    },
+    {
+      "prefab": "museum_wall",
+      "name": "Entrance 1: wall east",
+      "position": [4.65, 3.0, 3.0]
+    },
+    {
+      "prefab": "museum_floor",
+      "name": "Entrance 2: floor",
+      "position": [0.0, -0.1, 9.0]
+    },
+    {
+      "prefab": "museum_roof",
+      "name": "Entrance 2: roof",
+      "position": [0.0, 6.0, 9.0]
+    },
+    {
+      "prefab": "museum_wall",
+      "name": "Entrance 2: wall west",
+      "position": [-4.65, 3.0, 9.0]
+    },
+    {
+      "prefab": "museum_wall",
+      "name": "Entrance 2: wall east",
+      "position": [4.65, 3.0, 9.0]
+    },
+    {
+      "prefab": "museum_altar",
+      "position": [0.0, 0.0, 11.18],
+      "rotation": [0.0, 180.0, 0.0],
+      "infoPanel": {
+        "title": "Autel des Lou",
+        "text": "De marbre blanc gravés,\nils veillent sur les oeuvres de la gallerie.\n",
+        "height": 1.25,
+        "side": 0.0
+      },
+      "blessing": {
+        "prompt": "Receive blessing",
+        "cooldown": 10.0,
+        "effect": "spiral",
+        "soundVolume": 0.44
+      }
+    },
+    {
+      "prefab": "museum_wolf",
+      "position": [-0.3, 1.02, 11.14],
+      "rotation": [0.0, 142.0, 0.0]
+    },
+    {
+      "prefab": "museum_candle",
+      "name": "Candle west",
+      "position": [-0.72, 1.02, 10.88]
+    },
+    {
+      "prefab": "museum_candle_flame",
+      "name": "Candle flame west",
+      "position": [-0.72, 1.385, 10.88]
+    },
+    {
+      "prefab": "museum_candle",
+      "name": "Candle east",
+      "position": [0.72, 1.02, 10.88]
+    },
+    {
+      "prefab": "museum_candle_flame",
+      "name": "Candle flame east",
+      "position": [0.72, 1.385, 10.88]
+    },
+    {
+      "prefab": "museum_spot",
+      "position": [0.0, 8.72, 9.0],
+      "rotation": [-15.0, 0.0, 0.0]
+    },
+    {
+      "prefab": "museum_column",
+      "id": "column_gallery_west",
+      "name": "Column gallery west",
+      "position": [-4.5, 0.0, -0.58]
+    },
+    {
+      "prefab": "museum_torch",
+      "name": "Torch gallery west",
+      "position": [-3.95, 2.75, -0.58],
+      "lamp": {
+        "intensity": 0.42
+      }
+    },
+    {
+      "prefab": "museum_flame",
+      "name": "Flame gallery west",
+      "position": [-3.73, 2.87, -0.58],
+      "lamp": {
+        "intensity": 0.45
+      }
+    },
+    {
+      "prefab": "museum_column",
+      "id": "column_gallery_east",
+      "name": "Column gallery east",
+      "position": [4.5, 0.0, -0.58],
+      "rotation": [0.0, 180.0, 0.0]
+    },
+    {
+      "prefab": "museum_torch",
+      "name": "Torch gallery east",
+      "position": [3.95, 2.75, -0.58],
+      "rotation": [0.0, 180.0, 0.0],
+      "lamp": {
+        "intensity": 0.42
+      }
+    },
+    {
+      "prefab": "museum_flame",
+      "name": "Flame gallery east",
+      "position": [3.73, 2.87, -0.58],
+      "rotation": [0.0, 180.0, 0.0],
+      "lamp": {
+        "intensity": 0.45
+      }
+    },
+    {
+      "prefab": "museum_column",
+      "id": "column_altar_west",
+      "name": "Column altar west",
+      "position": [-4.5, 0.0, 11.42]
+    },
+    {
+      "prefab": "museum_torch",
+      "name": "Torch altar west",
+      "position": [-3.95, 2.75, 11.42],
+      "lamp": {
+        "intensity": 0.42
+      }
+    },
+    {
+      "prefab": "museum_flame",
+      "name": "Flame altar west",
+      "position": [-3.73, 2.87, 11.42],
+      "lamp": {
+        "intensity": 0.45
+      }
+    },
+    {
+      "prefab": "museum_column",
+      "id": "column_altar_east",
+      "name": "Column altar east",
+      "position": [4.5, 0.0, 11.42],
+      "rotation": [0.0, 180.0, 0.0]
+    },
+    {
+      "prefab": "museum_torch",
+      "name": "Torch altar east",
+      "position": [3.95, 2.75, 11.42],
+      "rotation": [0.0, 180.0, 0.0],
+      "lamp": {
+        "intensity": 0.42
+      }
+    },
+    {
+      "prefab": "museum_flame",
+      "name": "Flame altar east",
+      "position": [3.73, 2.87, 11.42],
+      "rotation": [0.0, 180.0, 0.0],
+      "lamp": {
+        "intensity": 0.45
+      }
+    },
+    {
+      "prefab": "museum_column",
+      "id": "column_west",
+      "name": "Column west",
+      "position": [-4.5, 0.0, -17.42],
+      "repeat": {
+        "role": "copy",
+        "step": [0.0, 0.0, -18.0],
+        "every": 3
+      }
+    },
+    {
+      "prefab": "museum_torch",
+      "name": "Torch west",
+      "position": [-3.95, 2.75, -17.42],
+      "repeat": {
+        "role": "copy",
+        "step": [0.0, 0.0, -18.0],
+        "every": 3
+      }
+    },
+    {
+      "prefab": "museum_flame",
+      "name": "Flame west",
+      "position": [-3.73, 2.87, -17.42],
+      "repeat": {
+        "role": "copy",
+        "step": [0.0, 0.0, -18.0],
+        "every": 3
+      }
+    },
+    {
+      "prefab": "museum_column",
+      "id": "column_east",
+      "name": "Column east",
+      "position": [4.5, 0.0, -17.42],
+      "rotation": [0.0, 180.0, 0.0],
+      "repeat": {
+        "role": "copy",
+        "step": [0.0, 0.0, -18.0],
+        "every": 3
+      }
+    },
+    {
+      "prefab": "museum_torch",
+      "name": "Torch east",
+      "position": [3.95, 2.75, -17.42],
+      "rotation": [0.0, 180.0, 0.0],
+      "repeat": {
+        "role": "copy",
+        "step": [0.0, 0.0, -18.0],
+        "every": 3
+      }
+    },
+    {
+      "prefab": "museum_flame",
+      "name": "Flame east",
+      "position": [3.73, 2.87, -17.42],
+      "rotation": [0.0, 180.0, 0.0],
+      "repeat": {
+        "role": "copy",
+        "step": [0.0, 0.0, -18.0],
+        "every": 3
+      }
+    },
+    {
+      "prefab": "museum_wall",
+      "name": "Wall south",
+      "position": [0.0, 4.5, 12.15],
+      "scale": [9.0, 9.0, 0.3]
+    },
+    {
+      "prefab": "museum_wall",
+      "name": "Wall north",
+      "position": [0.0, 4.5, -18.15],
+      "scale": [9.0, 9.0, 0.3],
+      "repeat": {
+        "role": "move",
+        "step": [0.0, 0.0, -6.0],
+        "every": 1
+      }
+    },
+    {
+      "prefab": "museum_expand_zone",
+      "position": [0.0, 1.5, -17.1],
+      "scale": [9.0, 3.0, 1.8],
+      "repeat": {
+        "role": "move",
+        "step": [0.0, 0.0, -6.0],
+        "every": 1
+      }
+    },
+    {
+      "prefab": "museum_wolf",
+      "position": [0.3, 1.02, 11.14],
+      "rotation": [0.0, 215.0, 0.0]
+    },
+    {
+      "prefab": "museum_sword",
+      "position": [0.0, 2.7, 10.94],
+      "hover": {
+        "height": 0.08
+      },
+      "rotation": null
+    }
+  ],
+  "prefabs": {
+    "museum_floor": {
+      "name": "Museum floor",
+      "model": "cube",
+      "scale": [9.0, 0.2, 6.0],
+      "texture": "textures/wood/floor_1_herringbone.png",
+      "tiling": 3.0,
+      "customImage": {
+        "slot": "floor",
+        "label": "Floor texture",
+        "prompt": "",
+        "isPicture": false,
+        "proportions": 0.0,
+        "choices": "textures/wood/floor_"
+      }
+    },
+    "museum_roof": {
+      "name": "Roof",
+      "model": "models/roof.obj",
+      "texture": "textures/wood/roof_1_dark_planks.png",
+      "solid": false,
+      "customImage": {
+        "slot": "roof",
+        "label": "Roof texture",
+        "prompt": "",
+        "isPicture": false,
+        "proportions": 0.0,
+        "choices": "textures/wood/roof_"
+      }
+    },
+    "museum_wall": {
+      "name": "Museum wall",
+      "model": "cube",
+      "scale": [0.3, 6.0, 6.0],
+      "texture": "textures/wood/wall_1_panels.png",
+      "tiling": 3.0,
+      "customImage": {
+        "slot": "wall",
+        "label": "Wall texture",
+        "prompt": "",
+        "isPicture": false,
+        "proportions": 0.0,
+        "choices": "textures/wood/wall_"
+      }
+    },
+    "museum_frame": {
+      "name": "Frame",
+      "model": "models/frame.obj",
+      "texture": "textures/wood/frame_1_gilded_leaves.png",
+      "solid": false,
+      "customImage": {
+        "slot": "frame",
+        "label": "Frame texture",
+        "prompt": "",
+        "isPicture": false,
+        "proportions": 8.0,
+        "choices": "textures/wood/frame_"
+      },
+      "nameplate": {
+        "label": "Nameplate",
+        "editable": true,
+        "prompt": "Write the name"
+      },
+      "fitPicture": {
+        "distance": 0.5,
+        "isMargin": false
+      },
+      "adjustableHeight": {
+        "slot": "frames",
+        "label": "Frame height",
+        "minimum": 1.7,
+        "maximum": 4.6
+      }
+    },
+    "museum_backing": {
+      "name": "Backing",
+      "model": "cube",
+      "scale": [0.02, 2.38, 2.68],
+      "color": [0.93, 0.92, 0.88],
+      "solid": false,
+      "fitPicture": {
+        "distance": 0.5,
+        "isMargin": true
+      },
+      "adjustableHeight": {
+        "slot": "frames",
+        "label": "Frame height",
+        "minimum": 1.7,
+        "maximum": 4.6
+      }
+    },
+    "museum_painting": {
+      "id": "painting",
+      "name": "Painting",
+      "model": "cube",
+      "scale": [0.02, 2.1, 2.4],
+      "color": [0.8, 0.79, 0.75],
+      "solid": false,
+      "customImage": {
+        "slot": "",
+        "label": "Painting",
+        "prompt": "Change the picture",
+        "isPicture": true,
+        "proportions": 0.0,
+        "choices": ""
+      },
+      "adjustableHeight": {
+        "slot": "frames",
+        "label": "Frame height",
+        "minimum": 1.7,
+        "maximum": 4.6
+      }
+    },
+    "museum_altar": {
+      "name": "Altar",
+      "model": "models/altar.obj",
+      "texture": "textures/marble_white.png",
+      "tiling": 1.0,
+      "infoPanel": {
+        "title": "The altar of the wolves",
+        "text": "Carved in white marble, they watch over every painting of this gallery.",
+        "editable": false,
+        "prompt": "Change the text",
+        "range": 2.6,
+        "height": 1.48,
+        "side": 1.35
+      },
+      "blessing": {
+        "prompt": "Pray",
+        "text": "! B L E S S E D !",
+        "cooldown": 15.0,
+        "effect": "concave",
+        "duration": 4.0,
+        "range": 2.6,
+        "color": [1.0, 0.78, 0.3],
+        "speedBonus": 10.0,
+        "speedDuration": 30.0,
+        "sound": "sounds/Blessing_sound.mp3",
+        "soundVolume": 0.6,
+        "soundMode": "once"
+      }
+    },
+    "museum_wolf": {
+      "name": "Wolf",
+      "model": "models/wolf.obj",
+      "scale": [0.95, 0.95, 0.95],
+      "texture": "textures/marble_white.png",
+      "tiling": 1.0
+    },
+    "museum_candle": {
+      "name": "Candle",
+      "model": "models/candle.obj",
+      "solid": false
+    },
+    "museum_candle_flame": {
+      "name": "Candle flame",
+      "model": "models/flame.obj",
+      "scale": [0.34, 0.42, 0.34],
+      "solid": false,
+      "lamp": {
+        "color": [1.0, 0.6, 0.3],
+        "intensity": 0.24,
+        "range": 5.0,
+        "direction": [0.0, 1.0, 0.0],
+        "angle": 360.0,
+        "flicker": 0.14,
+        "glow": true
+      }
+    },
+    "museum_spot": {
+      "name": "Hidden spotlight",
+      "model": "cube",
+      "scale": [0.05, 0.05, 0.05],
+      "color": [0.1, 0.07, 0.05],
+      "solid": false,
+      "lamp": {
+        "color": [0.62, 0.8, 1.0],
+        "intensity": 1.9,
+        "range": 15.0,
+        "direction": [0.0, -1.0, 0.0],
+        "angle": 26.0,
+        "flicker": 0.0,
+        "glow": false
+      }
+    },
+    "museum_column": {
+      "name": "Column",
+      "model": "models/column.obj",
+      "texture": "textures/wood/column_1_panels.png",
+      "customImage": {
+        "slot": "column",
+        "label": "Column texture",
+        "prompt": "",
+        "isPicture": false,
+        "proportions": 0.3333,
+        "choices": "textures/wood/column_"
+      },
+      "bookshelf": {
+        "label": "Books",
+        "editable": true,
+        "prompt": "Write the titles"
+      }
+    },
+    "museum_torch": {
+      "name": "Torch",
+      "model": "models/torch.obj",
+      "solid": false,
+      "lamp": {
+        "color": [1.0, 0.62, 0.32],
+        "intensity": 1.05,
+        "range": 14.0,
+        "direction": [0.55, -1.0, 0.0],
+        "angle": 170.0,
+        "flicker": 0.1,
+        "glow": false
+      }
+    },
+    "museum_flame": {
+      "name": "Flame",
+      "model": "models/flame.obj",
+      "solid": false,
+      "lamp": {
+        "color": [1.0, 0.55, 0.24],
+        "intensity": 0.85,
+        "range": 12.0,
+        "direction": [0.35, 1.0, 0.0],
+        "angle": 300.0,
+        "flicker": 0.16,
+        "glow": true
+      }
+    },
+    "museum_expand_zone": {
+      "name": "Expand zone",
+      "model": "cube",
+      "scale": [6.0, 3.0, 1.8],
+      "color": [0.4, 0.7, 1.0],
+      "expandZone": {
+        "prompt": "Expand the room",
+        "maximum": 20
+      }
+    },
+    "museum_sword": {
+      "name": "Sword",
+      "model": "models/sword.obj",
+      "rotation": [0.0, 0.0, 180.0],
+      "solid": false,
+      "hover": {
+        "height": 0.12,
+        "duration": 4.0
+      }
+    }
+  }
+}

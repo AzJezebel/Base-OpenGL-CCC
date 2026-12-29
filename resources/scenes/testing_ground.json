@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "name": "Testing ground",
+  "spawn": {
+    "position": [0.0, -1.0, 9.0],
+    "yaw": -90.0
+  },
+  "killHeight": -30.0,
+  "background": [0.13, 0.14, 0.18],
+  "light": {
+    "direction": [-0.5, -1.0, -0.6],
+    "color": [1.0, 1.0, 1.0],
+    "ambient": 0.25,
+    "diffuse": 0.8,
+    "specular": 0.4
+  },
+  "settings": {
+    "tickRate": 128,
+    "fov": 74.0,
+    "movement": {
+      "maxSpeed": 6.35,
+      "walkFactor": 0.52,
+      "crouchFactor": 0.34,
+      "groundAccel": 5.5,
+      "friction": 5.2,
+      "stopSpeed": 2.032,
+      "airAccel": 12.0,
+      "airSpeedCap": 0.762,
+      "gravity": 20.32,
+      "jumpSpeed": 7.6708,
+      "stepHeight": 0.4572,
+      "strictBhop": true,
+      "autoBhop": false,
+      "strictSpeedLimit": 1.1,
+      "landingFatigue": 0.2,
+      "fatigueDuration": 0.4
+    },
+    "camera": {
+      "dynamic": true,
+      "landingDip": 0.2,
+      "bobHeight": 0.015,
+      "bobStride": 3.4,
+      "strafeRoll": 1.5,
+      "speedFov": 10.0
+    },
+    "retro": {
+      "enabled": true,
+      "lowResolution": true,
+      "lines": 448,
+      "colorLoss": true,
+      "colorLevels": 32,
+      "dithering": true,
+      "ditherStrength": 1.0,
+      "bloom": true,
+      "bloomThreshold": 0.6,
+      "bloomIntensity": 0.45,
+      "interlacing": true,
+      "interlacingIntensity": 0.35,
+      "tvBlur": true,
+      "tvBlurIntensity": 0.4,
+      "textureLoss": true,
+      "textureSize": 128,
+      "textureColors": 16,
+      "mipBias": -0.5,
+      "vertexLighting": true,
+      "fog": true,
+      "fogStart": 12.0,
+      "fogEnd": 55.0,
+      "fogIntensity": 0.85,
+      "wobble": false,
+      "wobbleSize": 2.0,
+      "textureWarp": false,
+      "textureWarpAmount": 1.0
+    }
+  },
+  "objects": [
+    {
+      "name": "Ground",
+      "model": "plane",
+      "position": [0.0, -1.0, 0.0],
+      "scale": [60.0, 60.0, 60.0],
+      "color": [0.45, 0.47, 0.5],
+      "grid": true
+    },
+    {
+      "name": "Cube",
+      "model": "cube",
+      "position": [-2.5, -0.4, 0.0],
+      "rotation": [0.0, 30.0, 0.0],
+      "scale": [1.2, 1.2, 1.2],
+      "color": [0.9, 0.4, 0.3]
+    },
+    {
+      "name": "Sphere",
+      "model": "sphere",
+      "position": [2.5, -0.3, 0.0],
+      "scale": [1.4, 1.4, 1.4],
+      "color": [0.3, 0.6, 0.9]
+    },
+    {
+      "name": "torus",
+      "model": "models/torus.obj",
+      "position": [0.0, 0.0, 0.0],
+      "scale": [0.7143, 0.7143, 0.7143]
+    },
+    {
+      "name": "crate",
+      "model": "models/crate.obj",
+      "position": [5.5, 0.0, 0.0],
+      "scale": [2.0, 2.0, 2.0]
+    },
+    {
+      "name": "Wall north",
+      "model": "cube",
+      "position": [0.0, 1.0, -30.0],
+      "scale": [60.0, 4.0, 0.5],
+      "color": [0.55, 0.57, 0.62],
+      "grid": true
+    },
+    {
+      "name": "Wall south",
+      "model": "cube",
+      "position": [0.0, 1.0, 30.0],
+      "scale": [60.0, 4.0, 0.5],
+      "color": [0.55, 0.57, 0.62],
+      "grid": true
+    },
+    {
+      "name": "Wall east",
+      "model": "cube",
+      "position": [30.0, 1.0, 0.0],
+      "scale": [0.5, 4.0, 60.0],
+      "color": [0.55, 0.57, 0.62],
+      "grid": true
+    },
+    {
+      "name": "Wall west",
+      "model": "cube",
+      "position": [-30.0, 1.0, 0.0],
+      "scale": [0.5, 4.0, 60.0],
+      "color": [0.55, 0.57, 0.62],
+      "grid": true
+    },
+    {
+      "name": "Stair",
+      "model": "cube",
+      "position": [10.0, -0.85, -8.0],
+      "scale": [3.0, 0.3, 0.4],
+      "color": [0.45, 0.6, 0.5],
+      "grid": true
+    },
+    {
+      "name": "Stair",
+      "model": "cube",
+      "position": [10.0, -0.7, -8.4],
+      "scale": [3.0, 0.6, 0.4],
+      "color": [0.45, 0.6, 0.5],
+      "grid": true
+    },
+    {
+      "name": "Stair",
+      "model": "cube",
+      "position": [10.0, -0.55, -8.8],
+      "scale": [3.0, 0.9, 0.4],
+      "color": [0.45, 0.6, 0.5],
+      "grid": true
+    },
+    {
+      "name": "Stair",
+      "model": "cube",
+      "position": [10.0, -0.4, -9.2],
+      "scale": [3.0, 1.2, 0.4],
+      "color": [0.45, 0.6, 0.5],
+      "grid": true
+    },
+    {
+      "name": "Stair",
+      "model": "cube",
+      "position": [10.0, -0.25, -9.6],
+      "scale": [3.0, 1.5, 0.4],
+      "color": [0.45, 0.6, 0.5],
+      "grid": true
+    },
+    {
+      "name": "Stair",
+      "model": "cube",
+      "position": [10.0, -0.1, -10.0],
+      "scale": [3.0, 1.8, 0.4],
+      "color": [0.45, 0.6, 0.5],
+      "grid": true
+    },
+    {
+      "name": "Stair",
+      "model": "cube",
+      "position": [10.0, 0.05, -10.4],
+      "scale": [3.0, 2.1, 0.4],
+      "color": [0.45, 0.6, 0.5],
+      "grid": true
+    },
+    {
+      "name": "Stair",
+      "model": "cube",
+      "position": [10.0, 0.2, -10.8],
+      "scale": [3.0, 2.4, 0.4],
+      "color": [0.45, 0.6, 0.5],
+      "grid": true
+    },
+    {
+      "name": "Platform",
+      "model": "cube",
+      "position": [10.0, 0.2, -13.0],
+      "scale": [6.0, 2.4, 4.0],
+      "color": [0.45, 0.6, 0.5],
+      "grid": true
+    },
+    {
+      "name": "Crate 0.4 (step)",
+      "model": "cube",
+      "position": [-8.0, -0.8, -8.0],
+      "scale": [1.5, 0.4, 1.5],
+      "color": [0.75, 0.55, 0.32],
+      "grid": true
+    },
+    {
+      "name": "Crate 1.2 (jump)",
+      "model": "cube",
+      "position": [-11.0, -0.4, -8.0],
+      "scale": [1.5, 1.2, 1.5],
+      "color": [0.75, 0.55, 0.32],
+      "grid": true
+    },
+    {
+      "name": "Crate 1.6 (crouch jump)",
+      "model": "cube",
+      "position": [-14.0, -0.2, -8.0],
+      "scale": [1.5, 1.6, 1.5],
+      "color": [0.75, 0.55, 0.32],
+      "grid": true
+    },
+    {
+      "name": "Tunnel left",
+      "model": "cube",
+      "position": [-11.2, -0.25, -16.0],
+      "scale": [0.4, 1.5, 5.0],
+      "color": [0.55, 0.57, 0.62],
+      "grid": true
+    },
+    {
+      "name": "Tunnel right",
+      "model": "cube",
+      "position": [-8.8, -0.25, -16.0],
+      "scale": [0.4, 1.5, 5.0],
+      "color": [0.55, 0.57, 0.62],
+      "grid": true
+    },
+    {
+      "name": "Tunnel roof",
+      "model": "cube",
+      "position": [-10.0, 0.65, -16.0],
+      "scale": [2.8, 0.3, 5.0],
+      "color": [0.55, 0.57, 0.62],
+      "grid": true
+    },
+    {
+      "name": "Hop",
+      "model": "cube",
+      "position": [22.0, -0.7, 22.0],
+      "scale": [2.5, 0.6, 1.5],
+      "color": [0.35, 0.55, 0.8],
+      "grid": true
+    },
+    {
+      "name": "Hop",
+      "model": "cube",
+      "position": [22.0, -0.7, 17.5],
+      "scale": [2.5, 0.6, 1.5],
+      "color": [0.35, 0.55, 0.8],
+      "grid": true
+    },
+    {
+      "name": "Hop",
+      "model": "cube",
+      "position": [22.0, -0.7, 12.75],
+      "scale": [2.5, 0.6, 1.5],
+      "color": [0.35, 0.55, 0.8],
+      "grid": true
+    },
+    {
+      "name": "Hop",
+      "model": "cube",
+      "position": [22.0, -0.7, 7.75],
+      "scale": [2.5, 0.6, 1.5],
+      "color": [0.35, 0.55, 0.8],
+      "grid": true
+    },
+    {
+      "name": "Hop",
+      "model": "cube",
+      "position": [22.0, -0.7, 2.5],
+      "scale": [2.5, 0.6, 1.5],
+      "color": [0.35, 0.55, 0.8],
+      "grid": true
+    },
+    {
+      "name": "Hop",
+      "model": "cube",
+      "position": [22.0, -0.7, -3.0],
+      "scale": [2.5, 0.6, 1.5],
+      "color": [0.35, 0.55, 0.8],
+      "grid": true
+    },
+    {
+      "name": "Hop",
+      "model": "cube",
+      "position": [22.0, -0.7, -8.75],
+      "scale": [2.5, 0.6, 1.5],
+      "color": [0.35, 0.55, 0.8],
+      "grid": true
+    },
+    {
+      "name": "Hop",
+      "model": "cube",
+      "position": [22.0, -0.7, -14.75],
+      "scale": [2.5, 0.6, 1.5],
+      "color": [0.35, 0.55, 0.8],
+      "grid": true
+    }
+  ]
+}

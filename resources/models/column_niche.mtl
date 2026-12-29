@@ -1,0 +1,12 @@
+newmtl Column
+Kd 1 1 1
+Ns 24
+
+newmtl Inside
+Kd 0.42 0.38 0.38
+Ns 10
+
+newmtl KeepBooks
+Kd 1 1 1
+Ns 12
+map_Kd books.png

@@ -1,0 +1,17 @@
+{
+  "name": "Backing",
+  "model": "cube",
+  "scale": [0.02, 2.38, 2.68],
+  "color": [0.93, 0.92, 0.88],
+  "solid": false,
+  "adjustableHeight": {
+    "slot": "frames",
+    "label": "Frame height",
+    "minimum": 1.7,
+    "maximum": 4.6
+  },
+  "fitPicture": {
+    "distance": 0.5,
+    "isMargin": true
+  }
+}

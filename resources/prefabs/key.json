@@ -1,0 +1,9 @@
+{
+  "name": "Key",
+  "model": "models/key.obj",
+  "scale": [0.7, 0.7, 0.7],
+  "collectible": {
+    "kind": "key",
+    "value": 1
+  }
+}

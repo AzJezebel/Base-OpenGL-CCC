@@ -1,0 +1,25 @@
+#IGNORE THIS
+Events (Observer)	Sound or effects would otherwise be wired into GameSession	"coin collected", "door opened"
+
+Singleton: I'd avoid it. OpenGL objects must be destroyed before the window closes, and singletons make that order hard to control. They also hide who uses what. App can own one of each system and pass it by reference, as it does now. That's also what let me run a scripted player on your level without the app.
+
+FSM, in two separate places:
+
+OPTI:
+Unsaved-changes check: the Scene panel converts the whole level to text every frame. This is the first one to fix.
+Collision: rebuilt every frame, even for objects that never move.
+Shaders: settings are looked up by name for every object.
+Drawing: objects outside the view are still drawn.
+
+Events and sound (miniaudio is a good free choice)
+Game modes and themes
+Camera and visual optimisation
+#END IGNORE
+
+Propose to me shader style that ressembles Octopath traveler style of pixelation and lighting / bloom
+Create 3 preset that emulate this game lighting and style
+Add small golden nameplater under each frame that can be named and view just like the bookshelves
+I want a new set of texture that's just all the current texture setup in museum but with old vines growing around (for walls pillar and roof uniquely)
+Let the 'P' Window (for texture assignement) be movable 
+Add a sprint to the controller that would increase FOV by 10 (assignable in editor)
+Map sprint onto SHIFT and walk onto LEFT ALT by default

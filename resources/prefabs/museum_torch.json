@@ -1,0 +1,14 @@
+{
+  "name": "Torch",
+  "model": "models/torch.obj",
+  "solid": false,
+  "lamp": {
+    "color": [1.0, 0.62, 0.32],
+    "intensity": 1.05,
+    "range": 14.0,
+    "direction": [0.55, -1.0, 0.0],
+    "angle": 170.0,
+    "flicker": 0.1,
+    "glow": false
+  }
+}

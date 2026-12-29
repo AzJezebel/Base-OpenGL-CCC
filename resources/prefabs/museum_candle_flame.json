@@ -1,0 +1,15 @@
+{
+  "name": "Candle flame",
+  "model": "models/flame.obj",
+  "scale": [0.34, 0.42, 0.34],
+  "solid": false,
+  "lamp": {
+    "color": [1.0, 0.6, 0.3],
+    "intensity": 0.24,
+    "range": 5.0,
+    "direction": [0.0, 1.0, 0.0],
+    "angle": 360.0,
+    "flicker": 0.14,
+    "glow": true
+  }
+}

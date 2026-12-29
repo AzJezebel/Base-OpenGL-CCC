@@ -1,0 +1,7 @@
+{
+  "name": "Wolf",
+  "model": "models/wolf.obj",
+  "scale": [0.95, 0.95, 0.95],
+  "texture": "textures/marble_white.png",
+  "tiling": 1.0
+}
