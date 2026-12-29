@@ -72,16 +72,18 @@ jobs:
           clang++ -std=c++17 -fobjc-arc -mmacosx-version-min=11.0 -Iinclude .github/mac_check.cpp src/Export/MacApp.cpp \
             src/Export/MacSignature.cpp src/Export/ZipFile.cpp src/Core/Files.cpp src/Core/Platform/PlatformMac.mm \
             -framework AppKit -framework UniformTypeIdentifiers -o mac_check
-          ./mac_check mac/Game resources Lou "Loué" game.zip
-          mkdir game
-          ditto -x -k game.zip game
+          for TITLE in "Loué & co" "Lou"; do
+            rm -rf game game.zip
+            ./mac_check mac/Game resources Lou "$TITLE" game.zip
+            ditto -x -k game.zip game
+            codesign --verify --deep --strict --verbose=4 "game/$TITLE.app"
+          done
           ls -lR game
-          codesign --verify --deep --strict --verbose=4 "game/Loué.app"
-          codesign --display --verbose=4 "game/Loué.app"
+          codesign --display --verbose=4 game/Lou.app
 
       - name: Start the game
         run: |
-          "game/Loué.app/Contents/MacOS/Loué" &
+          game/Lou.app/Contents/MacOS/Lou &
           GAME=$!
           for i in 1 2 3; do sleep 12; screencapture -x "screen$i.png" || true; done
           RUNNING=no; if kill -0 $GAME 2>/dev/null; then RUNNING=yes; kill $GAME; fi

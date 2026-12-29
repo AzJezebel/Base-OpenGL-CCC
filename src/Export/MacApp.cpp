@@ -42,7 +42,18 @@ namespace Export
 		return identifier;
 	}
 
-	static std::string MakeInfo(const std::string& title, const std::string& identifier, bool hasIcon)
+	// Even the tools of Apple make a wrong signature when the name of the program has an accent. The app itself keeps its title.
+	static std::string MakeProgramName(const std::string& title, const std::string& identifier)
+	{
+		for (const char c : title)
+		{
+			if (static_cast<unsigned char>(c) >= 128)
+				return "Game" + identifier.substr(identifier.size() - 9);
+		}
+		return title;
+	}
+
+	static std::string MakeInfo(const std::string& title, const std::string& program, const std::string& identifier, bool hasIcon)
 	{
 		const std::string name = EscapeXml(title);
 		std::string text = R"(<?xml version="1.0" encoding="UTF-8"?>
@@ -54,7 +65,7 @@ namespace Export
 		{
 			text += std::string("\t<key>") + key + "</key>\n\t<string>" + value + "</string>\n";
 		};
-		add("CFBundleExecutable", name);
+		add("CFBundleExecutable", EscapeXml(program));
 		add("CFBundleIdentifier", identifier);
 		add("CFBundleInfoDictionaryVersion", "6.0");
 		add("CFBundleName", name);
@@ -121,7 +132,8 @@ namespace Export
 			resources["Resources/icon.icns"] = MakeIcns(app.m_icon);
 
 		const std::string identifier = MakeIdentifier(app.m_title);
-		const std::string info = MakeInfo(app.m_title, identifier, !app.m_icon.empty());
+		const std::string programName = MakeProgramName(app.m_title, identifier);
+		const std::string info = MakeInfo(app.m_title, programName, identifier, !app.m_icon.empty());
 		const std::string codeResources = MakeCodeResources(resources);
 		UpdateSignature(*program, identifier, info, codeResources);
 
@@ -134,7 +146,7 @@ namespace Export
 			ZipFile file(temporary);
 			const std::string contents = app.m_title + ".app/Contents/";
 			file.Add(contents + "Info.plist", info);
-			file.Add(contents + "MacOS/" + app.m_title, *program, true);
+			file.Add(contents + "MacOS/" + programName, *program, true);
 			for (const auto& [path, content] : resources)
 				file.Add(contents + path, content);
 			file.Add(contents + "_CodeSignature/CodeResources", codeResources);
