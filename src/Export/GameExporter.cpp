@@ -5,6 +5,7 @@
 #include "Core/Paths.h"
 #include "Core/Platform.h"
 #include "Export/BuildProgress.h"
+#include "Export/MacApp.h"
 #include "Export/ProgramIcon.h"
 #include "Gameplay/RoomStyle.h"
 #include "Gameplay/Showroom.h"
@@ -31,6 +32,36 @@ namespace Export
 	static fs::path GetBuildLog()
 	{
 		return Core::GetExportsDir() / "build_log.txt";
+	}
+
+	// ---- Program for a Mac -------------------------------------------------
+
+	fs::path GetMacProgram()
+	{
+		return Core::GetRootDir() / "mac" / "Game";
+	}
+
+	bool IsMacProgramOld()
+	{
+		std::error_code error;
+		const fs::file_time_type programTime = fs::last_write_time(GetMacProgram(), error);
+		if (error)
+			return false;
+
+		for (const char* folder : { "src", "include" })
+		{
+			for (const fs::path& file : Core::FindFiles(Core::GetRootDir() / folder))
+			{
+				if (fs::last_write_time(file, error) > programTime && !error)
+					return true;
+			}
+		}
+		return false;
+	}
+
+	static fs::path GetMacZip(const fs::path& folder, const std::string& title)
+	{
+		return folder / fs::u8path(title + "-mac.zip");
 	}
 
 	// ---- What to export ----------------------------------------------------
@@ -141,7 +172,7 @@ namespace Export
 	}
 
 	void GameExporter::Start(const Resources::Scene& scene, const std::string& sceneFile, const std::string& title, bool withMuseum,
-		const Resources::Pixels& icon)
+		const Resources::Pixels& icon, const Targets& targets)
 	{
 		if (IsBusy())
 			return;
@@ -151,7 +182,11 @@ namespace Export
 			if (!Core::IsValidFileName(title))
 				throw std::runtime_error(std::string("choose a name ") + Core::FILE_NAME_RULE);
 
+			if (targets.m_mac && !Core::FileExists(GetMacProgram()))
+				throw std::runtime_error("mac/Game is missing, see \"Windows and Mac\" in README.md");
+
 			Job job;
+			job.m_targets = targets;
 			job.m_title = title;
 			job.m_sceneFile = sceneFile.empty() ? "level" : sceneFile;
 			job.m_folder = Core::GetExportsDir() / fs::u8path(title);
@@ -182,6 +217,7 @@ namespace Export
 			m_nextRead = 0.0;
 			m_filesToCopy = job.m_files.size();
 			m_shared = std::make_shared<Shared>();
+			m_shared->m_isBuilt = !targets.m_windows; // nothing to compile
 			std::error_code code;
 			fs::remove(GetBuildLog(), code); // the one of the last export
 			m_result = std::async(std::launch::async, [job = std::move(job), shared = m_shared]() { return Execute(job, *shared); });
@@ -232,7 +268,7 @@ namespace Export
 		{
 			const int copied = m_shared->m_copied;
 			progress = BUILD_PART + LINK_PART + (1.f - BUILD_PART - LINK_PART) * static_cast<float>(copied) / static_cast<float>(std::max<size_t>(m_filesToCopy, 1));
-			step = "Adding the files to the .exe";
+			step = "Adding the files to the game";
 		}
 		else
 		{
@@ -266,15 +302,31 @@ namespace Export
 	{
 		try
 		{
-			const fs::path executable = BuildRelease(shared);
+			const fs::path executable = job.m_targets.m_windows ? BuildRelease(shared) : fs::path();
 			shared.m_isBuilt = true;
-			Fill(job, executable, shared);
+
+			const fs::path& folder = job.m_folder;
+			if (fs::exists(folder) && !fs::is_empty(folder) && !fs::exists(folder / "game.json") && !fs::exists(GetMacZip(folder, job.m_title))
+				&& !Core::Pack::Exists(GetProgram(job)))
+				throw std::runtime_error("exports/" + job.m_title + " already exists and is not an exported game");
+
+			const std::map<std::string, std::string> contents = ReadContents(job, shared);
+			fs::create_directories(folder);
+			if (job.m_targets.m_windows)
+				Fill(job, executable, contents);
+			if (job.m_targets.m_mac)
+				FillMac(job, contents);
 			return "";
 		}
 		catch (const std::exception& error)
 		{
 			return error.what();
 		}
+	}
+
+	fs::path GameExporter::GetProgram(const Job& job)
+	{
+		return job.m_folder / fs::u8path(job.m_title + Core::Platform::GetExecutablePath().extension().u8string());
 	}
 
 	fs::path GameExporter::BuildRelease([[maybe_unused]] Shared& shared)
@@ -328,14 +380,8 @@ namespace Export
 			fs::remove(empty, code);
 	}
 
-	void GameExporter::Fill(const Job& job, const fs::path& executable, Shared& shared)
+	std::map<std::string, std::string> GameExporter::ReadContents(const Job& job, Shared& shared)
 	{
-		const fs::path program = job.m_folder / fs::u8path(job.m_title + executable.extension().u8string());
-
-		// Only replaces a previous export, never another folder
-		if (fs::exists(job.m_folder) && !fs::is_empty(job.m_folder) && !fs::exists(job.m_folder / "game.json") && !Core::Pack::Exists(program))
-			throw std::runtime_error("exports/" + job.m_title + " already exists and is not an exported game");
-
 		std::map<std::string, std::string> contents = job.m_texts;
 		for (const auto& [path, file] : job.m_files)
 		{
@@ -345,9 +391,27 @@ namespace Export
 			contents[path] = std::move(*content);
 			++shared.m_copied;
 		}
+		return contents;
+	}
 
+	void GameExporter::FillMac(const Job& job, const std::map<std::string, std::string>& contents)
+	{
+		MacApp app;
+		app.m_title = job.m_title;
+		app.m_program = GetMacProgram();
+		app.m_files = contents;
+		if (job.m_icon.m_width > 0)
+		{
+			for (const int size : MAC_ICON_SIZES)
+				app.m_icon[size] = Resources::EncodePng(Resources::ResizeIcon(job.m_icon, size));
+		}
+		WriteMacApp(app, GetMacZip(job.m_folder, job.m_title));
+	}
+
+	void GameExporter::Fill(const Job& job, const fs::path& executable, const std::map<std::string, std::string>& contents)
+	{
 		// The old version is replaced only once the new one is complete
-		fs::create_directories(job.m_folder);
+		const fs::path program = GetProgram(job);
 		fs::path temporary = program;
 		temporary += ".tmp";
 		fs::copy_file(executable, temporary, fs::copy_options::overwrite_existing);

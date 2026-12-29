@@ -83,7 +83,7 @@ endif()
 
 if(MSVC)
 	target_compile_options(${APP_TARGET} PRIVATE /W4 /utf-8 /MP)
-	target_compile_definitions(${APP_TARGET} PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+	target_compile_definitions(${APP_TARGET} PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN _CRT_SECURE_NO_WARNINGS)
 else()
 	target_compile_options(${APP_TARGET} PRIVATE -Wall -Wextra)
 endif()

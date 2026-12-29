@@ -24,7 +24,7 @@ The solution is `build/BaseOpenGL CCC.sln`. Press F5 to run.
 
 ## Exporting a game
 
-**Export this level as a game...** in the **Scene** panel makes `exports/<name>/<name>.exe`. This single file is the whole
+**Export this level as a game...** in the **Scene** panel makes `exports/<name>/<name>.exe` (for a Mac, see **Windows and Mac**). This single file is the whole
 game: the program, the scene, and the textures, models and shaders it uses. Send it alone. It needs Windows 64-bit and a
 graphics card with OpenGL 4.1, and nothing to install.
 
@@ -325,8 +325,17 @@ macOS stops at OpenGL 4.1, so the whole project only uses that version, on Windo
   computer is compiled.
 - The files of an exported game are at the end of the .exe on Windows, and in `Contents/Resources/game.pack` on a Mac.
 
-The Mac version must be compiled on a Mac. Without one, GitHub does it: **Actions** tab of the repository, **Mac**,
-**Run workflow**. See `.github/workflows/mac.yml`.
+### Making a game for a Mac
+
+In the export window, check **Mac**: it makes `exports/<name>/<name>-mac.zip` with `<name>.app` inside, in a few seconds
+and without a Mac. It holds the level only, like the .exe: no editor.
+
+It needs the program compiled for a Mac, in `mac/Game`. Only a Mac can compile it, so GitHub does it when code is pushed:
+**Actions** tab of the repository, **Mac**, last run, **Game-mac** at the bottom. Extract the file `Game` in the folder `mac`.
+Take a new one when the C++ code changed. A change of a level, a shader, a picture or a sound does not need it.
+
+On the Mac: open the .zip, then the app. The first time macOS refuses, because the game has no paid certificate of Apple:
+**System Settings > Privacy & Security > Open Anyway**. What the player makes is in `~/Library/Application Support/<name>`.
 
 ## Loading a model
 

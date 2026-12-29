@@ -1,13 +1,29 @@
 # Compiles the program for macOS on a Mac of GitHub: there is no other way without having a Mac.
-# To start it: "Actions" tab of the repository > "Mac" > "Run workflow". The result is at the bottom of the page of the run.
+# Starts by itself when code is pushed, or from the "Actions" tab of the repository > "Mac" > "Run workflow".
+# The result, "Game-mac", is at the bottom of the page of the run. Put the file "Game" that it contains in the folder "mac" of
+# the project: the export of the editor then has a choice for Mac.
 name: Mac
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "src/**"
+      - "include/**"
+      - "cmake/**"
+      - "configuration/**"
+      - "dependencies/**"
+      - "CMakeLists.txt"
+      - ".github/**"
+
+concurrency:
+  group: mac-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
-    # An Intel Mac: the others are often missing at GitHub, and the wait can last hours. It compiles for both kinds of Mac.
+    # An Intel Mac: at the end of 2026 the newer ones of GitHub are too rare, a build waits for hours.
+    # It compiles for both, see CMAKE_OSX_ARCHITECTURES.
     runs-on: macos-26-intel
     timeout-minutes: 60
     steps:
@@ -17,43 +33,66 @@ jobs:
         run: cmake -S . -B build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
 
       - name: Compile
-        run: cmake --build build --target BaseOpenGL_CCC --parallel
+        run: cmake --build build --target BaseOpenGL_CCC --parallel 4
 
-      # An empty game. Its files are added later, by the export of the editor.
-      - name: Make the .app
+      # Signed inside an empty app, so that the signature has a place for the other files.
+      # The export replaces the identifier by one of the same length, see Export/MacSignature.
+      - name: Sign
         run: |
-          APP="mac/Game.app/Contents"
-          mkdir -p "$APP/MacOS" "$APP/Resources"
+          APP="empty/Game.app/Contents"
+          mkdir -p "$APP/MacOS" "$APP/Resources" mac
           cp "bin/Release/BaseOpenGL CCC" "$APP/MacOS/Game"
+          strip -x "$APP/MacOS/Game"
+          printf 'empty' > "$APP/Resources/game.pack"
           cat > "$APP/Info.plist" <<'END'
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0">
           <dict>
             <key>CFBundleExecutable</key><string>Game</string>
-            <key>CFBundleIdentifier</key><string>com.baseopengl.game</string>
+            <key>CFBundleIdentifier</key><string>com.baseopengl.game-00000000</string>
             <key>CFBundleName</key><string>Game</string>
             <key>CFBundlePackageType</key><string>APPL</string>
-            <key>CFBundleShortVersionString</key><string>1.0</string>
-            <key>LSMinimumSystemVersion</key><string>11.0</string>
-            <key>NSHighResolutionCapable</key><true/>
           </dict>
           </plist>
           END
-          printf 'empty' > "$APP/Resources/game.pack"
-          codesign --force --sign - "mac/Game.app"
-
-      - name: Check
-        run: |
-          lipo -info "mac/Game.app/Contents/MacOS/Game"
-          otool -L "mac/Game.app/Contents/MacOS/Game"
-          codesign --verify --strict --verbose=2 "mac/Game.app"
-
-      # In a .tar, because the .zip of GitHub forgets that a file is a program
-      - name: Pack
-        run: tar -czf Game-mac.tar.gz -C mac Game.app
+          codesign --force --digest-algorithm=sha256 --sign - "empty/Game.app"
+          cp "$APP/MacOS/Game" mac/Game
+          lipo -info mac/Game
+          otool -L mac/Game
 
       - uses: actions/upload-artifact@v7
         with:
           name: Game-mac
-          path: Game-mac.tar.gz
+          path: mac/Game
+
+      # The same code as the export of the editor on Windows
+      - name: Export a game and verify it
+        run: |
+          clang++ -std=c++17 -fobjc-arc -mmacosx-version-min=11.0 -Iinclude .github/mac_check.cpp src/Export/MacApp.cpp \
+            src/Export/MacSignature.cpp src/Export/ZipFile.cpp src/Core/Files.cpp src/Core/Platform/PlatformMac.mm \
+            -framework AppKit -framework UniformTypeIdentifiers -o mac_check
+          ./mac_check mac/Game resources Lou "Loué" game.zip
+          mkdir game
+          ditto -x -k game.zip game
+          ls -lR game
+          codesign --verify --deep --strict --verbose=4 "game/Loué.app"
+          codesign --display --verbose=4 "game/Loué.app"
+
+      - name: Start the game
+        run: |
+          "game/Loué.app/Contents/MacOS/Loué" &
+          GAME=$!
+          for i in 1 2 3; do sleep 12; screencapture -x "screen$i.png" || true; done
+          RUNNING=no; if kill -0 $GAME 2>/dev/null; then RUNNING=yes; kill $GAME; fi
+          echo "Still running after 36 seconds: $RUNNING"
+          find "$TMPDIR" /tmp -maxdepth 2 -name "*.log" -newer game.zip -print -exec cat {} \; 2>/dev/null || true
+          find ~/Library/Logs/DiagnosticReports -newer game.zip -name "*.ips" -exec head -c 6000 {} \; 2>/dev/null || true
+          [ "$RUNNING" = yes ]
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: Screenshots
+          path: screen*.png
+          if-no-files-found: ignore

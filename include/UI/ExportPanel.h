@@ -1,11 +1,11 @@
 #pragma once
 
+#include "Export/GameExporter.h"
 #include "Resources/Texture.h"
 
 #include <memory>
 #include <string>
 
-namespace Export { class GameExporter; }
 namespace Resources { class SceneManager; }
 
 namespace UI
@@ -20,10 +20,14 @@ namespace UI
 		void ReleaseIcon() { m_iconTexture.reset(); } // before the end of OpenGL
 
 	private:
-		std::string m_title;
+		void DrawTargets();
 		void DrawIconChoice();
 
+		std::string m_title;
 		bool m_withMuseum = true;
+		Export::Targets m_targets;
+		bool m_hasMacProgram = false; // read when the window opens
+		bool m_isMacProgramOld = false;
 
 		// Kept until the app closes, for the next export
 		Resources::Pixels m_icon; // empty: not chosen yet

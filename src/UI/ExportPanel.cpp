@@ -1,7 +1,7 @@
 #include "UI/ExportPanel.h"
 
 #include "Core/Platform.h"
-#include "Export/GameExporter.h"
+#include "Core/Files.h"
 #include "Resources/ImageImport.h"
 #include "Resources/SceneManager.h"
 
@@ -21,6 +21,10 @@ namespace UI
 		{
 			m_title = scenes.GetCurrent().m_name;
 			m_popupOpen = true;
+			m_hasMacProgram = Core::FileExists(Export::GetMacProgram());
+			m_isMacProgramOld = Export::IsMacProgramOld();
+			if (!m_hasMacProgram)
+				m_targets = {};
 		}
 		ImGui::EndDisabled();
 
@@ -62,19 +66,21 @@ namespace UI
 			const bool enter = ImGui::InputText("Name of the game", &m_title, ImGuiInputTextFlags_EnterReturnsTrue);
 			ImGui::Checkbox("With my paintings, textures, books and blocks", &m_withMuseum);
 			ImGui::SetItemTooltip("What you added while playing this level is the start of the game.\nOff: the player starts with an empty museum.");
-			ImGui::TextDisabled("Creates exports/%s, with only the .exe inside.\nA previous export with this name is replaced, but not what was added while playing it.", m_title.c_str());
+			DrawTargets();
+			ImGui::TextDisabled("Creates the folder exports/%s.\nA previous export with this name is replaced, but not what was added while playing it.", m_title.c_str());
 
 			DrawIconChoice();
 			ImGui::Separator();
 
 			bool done = false;
-			const bool isReady = m_noIcon || m_icon.m_width > 0;
-			if (!isReady)
+			const bool hasIcon = m_noIcon || m_icon.m_width > 0;
+			const bool isReady = hasIcon && (m_targets.m_windows || m_targets.m_mac);
+			if (!hasIcon)
 				ImGui::TextUnformatted("Choose an image for the icon, or check \"No icon\".");
 			ImGui::BeginDisabled(!isReady);
 			if (ImGui::Button("Export") || (enter && isReady))
 			{
-				exporter.Start(scenes.GetCurrent(), scenes.GetCurrentFile(), m_title, m_withMuseum, m_noIcon ? Resources::Pixels() : m_icon);
+				exporter.Start(scenes.GetCurrent(), scenes.GetCurrentFile(), m_title, m_withMuseum, m_noIcon ? Resources::Pixels() : m_icon, m_targets);
 				done = true;
 			}
 			ImGui::EndDisabled();
@@ -91,11 +97,26 @@ namespace UI
 		}
 	}
 
+	void ExportPanel::DrawTargets()
+	{
+		ImGui::SeparatorText("For");
+		ImGui::Checkbox("Windows: one .exe", &m_targets.m_windows);
+
+		ImGui::BeginDisabled(!m_hasMacProgram);
+		ImGui::Checkbox("Mac: a .zip with the app", &m_targets.m_mac);
+		ImGui::EndDisabled();
+		if (!m_hasMacProgram)
+			ImGui::TextDisabled("Needs the Mac program, made by GitHub: put it in mac/Game.\nSee \"Windows and Mac\" in README.md.");
+		else if (m_targets.m_mac && m_isMacProgramOld)
+			ImGui::TextColored({ 1.f, 0.75f, 0.35f, 1.f }, "The code changed since mac/Game was made. The Mac game will have your level,\nbut the old code: take a new one from GitHub if it matters.");
+		ImGui::Separator();
+	}
+
 	void ExportPanel::DrawIconChoice()
 	{
 		static constexpr float PREVIEW = 64.f;
 
-		ImGui::SeparatorText("Icon of the .exe and of the window");
+		ImGui::SeparatorText("Icon of the game");
 		ImGui::BeginDisabled(m_noIcon);
 		if (m_iconTexture)
 			ImGui::Image(static_cast<ImTextureID>(m_iconTexture->GetID()), { PREVIEW, PREVIEW }, { 0.f, 1.f }, { 1.f, 0.f }); // OpenGL starts at the bottom
@@ -128,6 +149,6 @@ namespace UI
 		ImGui::EndGroup();
 		ImGui::EndDisabled();
 
-		ImGui::Checkbox("No icon (the default one of Windows)", &m_noIcon);
+		ImGui::Checkbox("No icon (the default one)", &m_noIcon);
 	}
 }

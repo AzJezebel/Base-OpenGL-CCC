@@ -15,11 +15,23 @@ namespace Resources { class Scene; }
 
 namespace Export
 {
+	// Systems of the exported game
+	struct Targets
+	{
+		bool m_windows = true; // the system of this computer
+		bool m_mac = false;
+	};
+
+	// The program for a Mac, compiled by GitHub: mac/Game in the project. See README.md.
+	std::filesystem::path GetMacProgram();
+	bool IsMacProgramOld(); // the code changed since. Reads the date of all the source files.
+
 	// Makes a game that runs without the project: one .exe, with everything inside.
 	//
 	// It is the Release version of the same program, followed by one scene and the files it uses.
 	// When it finds them at its end, it starts directly in that scene, without the editor (see Core::Pack).
 	// The files that the player adds are next to the .exe.
+	// For a Mac it makes a .zip with the app, see Export::MacApp.
 	class GameExporter
 	{
 	public:
@@ -28,7 +40,7 @@ namespace Export
 		// "withMuseum": the paintings, textures, books and blocks added in the level are the start of the game.
 		// "icon": of the .exe and of the window, see Resources::LoadIcon. Empty: the default one of Windows.
 		void Start(const Resources::Scene& scene, const std::string& sceneFile, const std::string& title, bool withMuseum,
-			const Resources::Pixels& icon = {});
+			const Resources::Pixels& icon = {}, const Targets& targets = {});
 
 		void Update(); // once per frame
 		bool IsBusy() const { return m_result.valid(); }
@@ -46,6 +58,7 @@ namespace Export
 			std::filesystem::path m_folder;
 			std::map<std::string, std::filesystem::path> m_files; // path inside the .exe -> file to add
 			Resources::Pixels m_icon;
+			Targets m_targets;
 			std::map<std::string, std::string> m_texts;           // path inside the .exe -> content
 		};
 
@@ -59,8 +72,11 @@ namespace Export
 
 		static void AddMuseum(Job& job);
 		static std::string Execute(const Job& job, Shared& shared); // in another thread. Returns the error, empty if it worked.
+		static std::filesystem::path GetProgram(const Job& job); // the exported one
 		static std::filesystem::path BuildRelease(Shared& shared);
-		static void Fill(const Job& job, const std::filesystem::path& executable, Shared& shared);
+		static void Fill(const Job& job, const std::filesystem::path& executable, const std::map<std::string, std::string>& contents);
+		static void FillMac(const Job& job, const std::map<std::string, std::string>& contents);
+		static std::map<std::string, std::string> ReadContents(const Job& job, Shared& shared);
 		void UpdateProgress(double seconds);
 		void SetStatus(const std::string& status, bool isError);
 
