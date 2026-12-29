@@ -23,9 +23,8 @@ namespace Core::Platform
 		return GetExecutablePath().parent_path() / "resources";
 	}
 
-	bool NeedsRealFullscreen()
+	void SetFullscreen(bool /*fullscreen*/)
 	{
-		return false;
 	}
 
 	void ShowError(const std::string& message)

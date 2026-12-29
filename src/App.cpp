@@ -227,13 +227,7 @@ void App::SetFullscreen(bool fullscreen)
 	int y = 0;
 	glfwGetMonitorPos(monitor, &x, &y);
 
-	// On a Mac, a window without borders stays under the menu bar and the Dock
-	if (fullscreen && Core::Platform::NeedsRealFullscreen())
-	{
-		glfwSetWindowMonitor(m_window, monitor, 0, 0, mode->width, mode->height, mode->refreshRate);
-		return;
-	}
-
+	Core::Platform::SetFullscreen(fullscreen);
 	glfwSetWindowAttrib(m_window, GLFW_DECORATED, fullscreen ? GLFW_FALSE : GLFW_TRUE);
 	if (fullscreen)
 		glfwSetWindowMonitor(m_window, nullptr, x, y, mode->width, mode->height + 1, GLFW_DONT_CARE);

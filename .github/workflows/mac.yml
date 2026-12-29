@@ -91,11 +91,10 @@ jobs:
           rm -rf game game.zip
           ./mac_check empty/Game.app/Contents/MacOS/Game resources Lou Lou game.zip
           ditto -x -k game.zip game
-          game/Lou.app/Contents/MacOS/Lou &
-          GAME=$!
-          for i in 1 2 3; do sleep 15; screencapture -x "screen$i.png" || true; done
-          RUNNING=no; if kill -0 $GAME 2>/dev/null; then RUNNING=yes; kill $GAME; fi
-          echo "Still running after 45 seconds: $RUNNING"
+          open game/Lou.app
+          for i in 1 2 3; do sleep 25; screencapture -x "screen$i.png" || true; done
+          RUNNING=no; if pkill -x Lou; then RUNNING=yes; fi
+          echo "Still running after 75 seconds: $RUNNING"
           cat "$TMPDIR/Lou.log" || true
           find ~/Library/Logs/DiagnosticReports -newer game.zip -name "*.ips" -exec head -c 6000 {} \; 2>/dev/null || true
           sips -Z 1100 -s format jpeg -s formatOptions 60 screen3.png --out small.jpg > /dev/null && echo "IMAGE $(base64 -i small.jpg | tr -d '\n')"

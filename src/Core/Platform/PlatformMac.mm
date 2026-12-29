@@ -54,9 +54,10 @@ namespace Core::Platform
 		}
 	}
 
-	bool NeedsRealFullscreen()
+	void SetFullscreen(bool fullscreen)
 	{
-		return true;
+		[NSApp setPresentationOptions:fullscreen
+			? (NSApplicationPresentationHideDock | NSApplicationPresentationHideMenuBar) : NSApplicationPresentationDefault];
 	}
 
 	void ShowError(const std::string& message)

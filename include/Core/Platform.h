@@ -14,7 +14,9 @@ namespace Core::Platform
 	std::filesystem::path GetPackFile();  // its files, see Core::Pack. The program itself, except on a Mac.
 	std::filesystem::path GetPlayerDir(); // what the player makes
 
-	bool NeedsRealFullscreen(); // or a window as big as the screen
+	// Full screen is a window as big as the screen. A Mac still draws its menu bar and its Dock above it: this hides them
+	// while the program is in front. Elsewhere it does nothing.
+	void SetFullscreen(bool fullscreen);
 
 	// Message box, for errors in a game without console
 	void ShowError(const std::string& message);
