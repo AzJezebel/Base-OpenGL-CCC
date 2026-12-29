@@ -33,7 +33,7 @@ jobs:
         run: cmake -S . -B build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
 
       - name: Compile
-        run: cmake --build build --target BaseOpenGL_CCC --parallel 4
+        run: cmake --build build --target BaseOpenGL_CCC --parallel 4 -- -k
 
       # Signed inside an empty app, so that the signature has a place for the other files.
       # The export replaces the identifier by one of the same length, see Export/MacSignature.

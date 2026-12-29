@@ -70,6 +70,11 @@ set(ASSIMP_INSTALL_PDB        OFF CACHE BOOL "" FORCE)
 set(ASSIMP_WARNINGS_AS_ERRORS OFF CACHE BOOL "" FORCE)
 set(ASSIMP_BUILD_ZLIB         ON  CACHE BOOL "" FORCE)
 fetch_dependency(assimp https://github.com/assimp/assimp.git ${ASSIMP_TAG} ON)
+if(APPLE)
+	# Its zlib takes any Mac for a very old one and removes "fdopen", which breaks the headers of macOS.
+	# It only does that when the name is not defined yet.
+	target_compile_definitions(zlibstatic PRIVATE fdopen=fdopen)
+endif()
 
 # ---- Dear ImGui: debug panel (has no CMakeLists.txt of its own) --------------
 fetch_dependency(imgui https://github.com/ocornut/imgui.git ${IMGUI_TAG} ON)
