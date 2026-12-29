@@ -81,16 +81,26 @@ jobs:
           ls -lR game
           codesign --display --verbose=4 game/Lou.app
 
+      # The Macs of GitHub have no graphics card, and GLFW asks for one. This copy of the game accepts to do without, slowly.
       - name: Start the game
         run: |
+          sed -i '' '/ADD_ATTRIB(NSOpenGLPFAAccelerated)/d' build/_deps/glfw-src/src/nsgl_context.m
+          cmake --build build --target BaseOpenGL_CCC --parallel 4 > /dev/null
+          cp "bin/Release/BaseOpenGL CCC" empty/Game.app/Contents/MacOS/Game
+          codesign --force --digest-algorithm=sha256 --sign - empty/Game.app
+          rm -rf game game.zip
+          ./mac_check empty/Game.app/Contents/MacOS/Game resources Lou Lou game.zip
+          ditto -x -k game.zip game
           game/Lou.app/Contents/MacOS/Lou &
           GAME=$!
-          for i in 1 2 3; do sleep 12; screencapture -x "screen$i.png" || true; done
+          for i in 1 2 3; do sleep 15; screencapture -x "screen$i.png" || true; done
           RUNNING=no; if kill -0 $GAME 2>/dev/null; then RUNNING=yes; kill $GAME; fi
-          echo "Still running after 36 seconds: $RUNNING"
-          find "$TMPDIR" /tmp -maxdepth 2 -name "*.log" -newer game.zip -print -exec cat {} \; 2>/dev/null || true
+          echo "Still running after 45 seconds: $RUNNING"
+          cat "$TMPDIR/Lou.log" || true
           find ~/Library/Logs/DiagnosticReports -newer game.zip -name "*.ips" -exec head -c 6000 {} \; 2>/dev/null || true
+          sips -Z 1100 -s format jpeg -s formatOptions 60 screen3.png --out small.jpg > /dev/null && echo "IMAGE $(base64 -i small.jpg | tr -d '\n')"
           [ "$RUNNING" = yes ]
+          grep -q "OpenGL 4.1" "$TMPDIR/Lou.log"
 
       - uses: actions/upload-artifact@v7
         if: always()
