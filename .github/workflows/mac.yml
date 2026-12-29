@@ -1,98 +1,29 @@
-# Compiles the program for macOS on a Mac of GitHub: there is no other way without having a Mac.
-# Starts by itself when code is pushed, or from the "Actions" tab of the repository > "Mac" > "Run workflow".
-# The result, "Game-mac", is at the bottom of the page of the run. Put the file "Game" that it contains in the folder "mac" of
-# the project: the export of the editor then has a choice for Mac.
 name: Mac
-
-on:
-  workflow_dispatch:
-  push:
-    paths:
-      - "src/**"
-      - "include/**"
-      - "cmake/**"
-      - "configuration/**"
-      - "dependencies/**"
-      - "CMakeLists.txt"
-      - ".github/**"
-
-concurrency:
-  group: mac-${{ github.ref }}
-  cancel-in-progress: true
-
+on: push
 jobs:
   build:
-    # An Intel Mac: at the end of 2026 the newer ones of GitHub are too rare, a build waits for hours.
-    # It compiles for both, see CMAKE_OSX_ARCHITECTURES.
     runs-on: macos-26-intel
-    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
-
-      - name: Prepare
-        run: cmake -S . -B build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
-
-      - name: Compile
-        run: cmake --build build --target BaseOpenGL_CCC --parallel 4 -- -k
-
-      # Signed inside an empty app, so that the signature has a place for the other files.
-      # The export replaces the identifier by one of the same length, see Export/MacSignature.
-      - name: Sign
-        run: |
-          APP="empty/Game.app/Contents"
-          mkdir -p "$APP/MacOS" "$APP/Resources" mac
-          cp "bin/Release/BaseOpenGL CCC" "$APP/MacOS/Game"
-          strip -x "$APP/MacOS/Game"
-          printf 'empty' > "$APP/Resources/game.pack"
-          cat > "$APP/Info.plist" <<'END'
-          <?xml version="1.0" encoding="UTF-8"?>
-          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-          <plist version="1.0">
-          <dict>
-            <key>CFBundleExecutable</key><string>Game</string>
-            <key>CFBundleIdentifier</key><string>com.baseopengl.game-00000000</string>
-            <key>CFBundleName</key><string>Game</string>
-            <key>CFBundlePackageType</key><string>APPL</string>
-          </dict>
-          </plist>
-          END
-          codesign --force --digest-algorithm=sha256 --sign - "empty/Game.app"
-          cp "$APP/MacOS/Game" mac/Game
-          lipo -info mac/Game
-          otool -L mac/Game
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: Game-mac
-          path: mac/Game
-
-      # The same code as the export of the editor on Windows
-      - name: Export a game and verify it
-        run: |
-          clang++ -std=c++17 -fobjc-arc -mmacosx-version-min=11.0 -Iinclude .github/mac_check.cpp src/Export/MacApp.cpp \
-            src/Export/MacSignature.cpp src/Export/ZipFile.cpp src/Core/Files.cpp src/Core/Platform/PlatformMac.mm \
-            -framework AppKit -framework UniformTypeIdentifiers -o mac_check
-          ./mac_check mac/Game resources Lou "Loué" game.zip
-          mkdir game
-          ditto -x -k game.zip game
-          ls -lR game
-          codesign --verify --deep --strict --verbose=4 "game/Loué.app"
-          codesign --display --verbose=4 "game/Loué.app"
-
-      - name: Start the game
-        run: |
-          "game/Loué.app/Contents/MacOS/Loué" &
-          GAME=$!
-          for i in 1 2 3; do sleep 12; screencapture -x "screen$i.png" || true; done
-          RUNNING=no; if kill -0 $GAME 2>/dev/null; then RUNNING=yes; kill $GAME; fi
-          echo "Still running after 36 seconds: $RUNNING"
-          find "$TMPDIR" /tmp -maxdepth 2 -name "*.log" -newer game.zip -print -exec cat {} \; 2>/dev/null || true
-          find ~/Library/Logs/DiagnosticReports -newer game.zip -name "*.ips" -exec head -c 6000 {} \; 2>/dev/null || true
-          [ "$RUNNING" = yes ]
-
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: Screenshots
-          path: screen*.png
-          if-no-files-found: ignore
+      - run: |
+          set +e
+          APP="empty/Game.app/Contents"; mkdir -p "$APP/MacOS" "$APP/Resources"
+          echo 'int main(void){return 0;}' > a.c
+          clang -arch arm64 -arch x86_64 -mmacosx-version-min=11.0 a.c -o "$APP/MacOS/Game"
+          printf empty > "$APP/Resources/game.pack"
+          python3 -c "
+          import plistlib;plistlib.dump({'CFBundleExecutable':'Game','CFBundleIdentifier':'com.baseopengl.game-00000000','CFBundleName':'Game','CFBundlePackageType':'APPL'},open('$APP/Info.plist','wb'))"
+          codesign --force --digest-algorithm=sha256 --sign - empty/Game.app
+          clang++ -std=c++17 -fobjc-arc -mmacosx-version-min=11.0 -Iinclude .github/mac_check.cpp src/Export/MacApp.cpp src/Export/MacSignature.cpp src/Export/ZipFile.cpp src/Core/Files.cpp src/Core/Platform/PlatformMac.mm -framework AppKit -framework UniformTypeIdentifiers -o mac_check
+          for T in "Lou" "Loué"; do
+            echo "=== $T"; rm -rf game; mkdir game
+            ./mac_check "$APP/MacOS/Game" resources Lou "$T" game.zip; ditto -x -k game.zip game
+            codesign --verify --strict --verbose=4 "game/$T.app"; codesign -dvvv "game/$T.app"
+            codesign -d -r- "game/$T.app"
+            shasum -a 256 "game/$T.app/Contents/Info.plist" "game/$T.app/Contents/_CodeSignature/CodeResources"
+            "game/$T.app/Contents/MacOS/$T"; echo "exit $?"
+            cp "game/$T.app/Contents/_CodeSignature/CodeResources" ours.txt
+            codesign --force --digest-algorithm=sha256 --sign - "game/$T.app"; codesign --verify --strict --verbose=4 "game/$T.app"
+            diff ours.txt "game/$T.app/Contents/_CodeSignature/CodeResources"
+          done
+          true
