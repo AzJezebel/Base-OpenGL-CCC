@@ -310,7 +310,8 @@ Put wav, mp3, flac or ogg files in `resources/sounds`: they are then in the list
 - **Footsteps**: in the Player panel, saved with the level. A file with several steps is cut by itself at its silences, and
   each step is heard when the head is at its lowest point: change **Bob stride** to change the rhythm.
 - **Blessing**: in its behaviour. Any other object: give it the **Sound** behaviour.
-- **Volume**: in the pause menu and the Player panel, kept in `settings/audio.json`.
+- **Volume**: in the pause menu and the Player panel, kept in `settings/audio.json`. The export window
+  asks for the volume of a new player.
 
 From the code, a behaviour calls `game.PlaySound(object, request)`. `GameAudio` plays it with `AudioManager`, which is made
 with miniaudio. An exported game only contains the sounds that its level uses.

@@ -56,7 +56,7 @@ namespace Audio
 		const std::vector<Hit>& GetHits(const std::string& file); // found from the silences between them
 
 		// ---- Volume of everything, a preference of the person ----
-		void Load(const std::filesystem::path& path);
+		void Load(const std::filesystem::path& path, const std::filesystem::path& defaults = {}); // "defaults": for the first launch
 		bool Save() const;
 		float GetVolume() const { return m_volume; } // 0 to 1
 		void SetVolume(float volume);

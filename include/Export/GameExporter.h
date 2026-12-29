@@ -15,11 +15,11 @@ namespace Resources { class Scene; }
 
 namespace Export
 {
-	// Systems of the exported game
-	struct Targets
+	struct Options
 	{
 		bool m_windows = true; // the system of this computer
 		bool m_mac = false;
+		float m_volume = 0.8f; // 0 to 1, until the player changes it
 	};
 
 	// The program for a Mac, compiled by GitHub: mac/Game in the project. See README.md.
@@ -40,7 +40,7 @@ namespace Export
 		// "withMuseum": the paintings, textures, books and blocks added in the level are the start of the game.
 		// "icon": of the .exe and of the window, see Resources::LoadIcon. Empty: the default one of Windows.
 		void Start(const Resources::Scene& scene, const std::string& sceneFile, const std::string& title, bool withMuseum,
-			const Resources::Pixels& icon = {}, const Targets& targets = {});
+			const Resources::Pixels& icon = {}, const Options& options = {});
 
 		void Update(); // once per frame
 		bool IsBusy() const { return m_result.valid(); }
@@ -58,7 +58,7 @@ namespace Export
 			std::filesystem::path m_folder;
 			std::map<std::string, std::filesystem::path> m_files; // path inside the .exe -> file to add
 			Resources::Pixels m_icon;
-			Targets m_targets;
+			Options m_options;
 			std::map<std::string, std::string> m_texts;           // path inside the .exe -> content
 		};
 

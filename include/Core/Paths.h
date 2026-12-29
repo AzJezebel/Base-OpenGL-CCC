@@ -15,7 +15,7 @@ namespace Core
 	std::filesystem::path GetResourcesDir();
 	std::filesystem::path GetGameFile();     // game.json, only in an exported game
 	std::filesystem::path GetIconFile();     // icon.png, only in an exported game that has one
-	std::filesystem::path GetDefaultsDir();  // only in an exported game: the museum and the controls of a new player
+	std::filesystem::path GetDefaultsDir();  // only in an exported game: the museum, the controls and the volume of a new player
 	std::filesystem::path GetLicensesFile(); // of the libraries
 
 	// What the person makes and changes

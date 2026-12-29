@@ -24,7 +24,7 @@ namespace UI
 			m_hasMacProgram = Core::FileExists(Export::GetMacProgram());
 			m_isMacProgramOld = Export::IsMacProgramOld();
 			if (!m_hasMacProgram)
-				m_targets = {};
+				m_options = Export::Options();
 		}
 		ImGui::EndDisabled();
 
@@ -49,7 +49,7 @@ namespace UI
 			Core::Platform::OpenFolder(exporter.GetLastFolder());
 	}
 
-	void ExportPanel::DrawPopup(Resources::SceneManager& scenes, Export::GameExporter& exporter)
+	void ExportPanel::DrawPopup(Resources::SceneManager& scenes, Export::GameExporter& exporter, float editorVolume)
 	{
 		if (!m_popupOpen)
 			return;
@@ -62,10 +62,17 @@ namespace UI
 		if (ImGui::BeginPopupModal(title, nullptr, ImGuiWindowFlags_AlwaysAutoResize))
 		{
 			if (ImGui::IsWindowAppearing())
+			{
 				ImGui::SetKeyboardFocusHere();
+				m_options.m_volume = editorVolume;
+			}
 			const bool enter = ImGui::InputText("Name of the game", &m_title, ImGuiInputTextFlags_EnterReturnsTrue);
 			ImGui::Checkbox("With my paintings, textures, books and blocks", &m_withMuseum);
 			ImGui::SetItemTooltip("What you added while playing this level is the start of the game.\nOff: the player starts with an empty museum.");
+			float volume = m_options.m_volume * 100.f;
+			if (ImGui::SliderFloat("Volume at the first launch", &volume, 0.f, 100.f, "%.0f %%", ImGuiSliderFlags_AlwaysClamp))
+				m_options.m_volume = volume / 100.f;
+			ImGui::SetItemTooltip("The player can change it in the pause menu: the game then remembers their choice.");
 			DrawTargets();
 			ImGui::TextDisabled("Creates the folder exports/%s.\nA previous export with this name is replaced, but not what was added while playing it.", m_title.c_str());
 
@@ -74,13 +81,13 @@ namespace UI
 
 			bool done = false;
 			const bool hasIcon = m_noIcon || m_icon.m_width > 0;
-			const bool isReady = hasIcon && (m_targets.m_windows || m_targets.m_mac);
+			const bool isReady = hasIcon && (m_options.m_windows || m_options.m_mac);
 			if (!hasIcon)
 				ImGui::TextUnformatted("Choose an image for the icon, or check \"No icon\".");
 			ImGui::BeginDisabled(!isReady);
 			if (ImGui::Button("Export") || (enter && isReady))
 			{
-				exporter.Start(scenes.GetCurrent(), scenes.GetCurrentFile(), m_title, m_withMuseum, m_noIcon ? Resources::Pixels() : m_icon, m_targets);
+				exporter.Start(scenes.GetCurrent(), scenes.GetCurrentFile(), m_title, m_withMuseum, m_noIcon ? Resources::Pixels() : m_icon, m_options);
 				done = true;
 			}
 			ImGui::EndDisabled();
@@ -100,14 +107,14 @@ namespace UI
 	void ExportPanel::DrawTargets()
 	{
 		ImGui::SeparatorText("For");
-		ImGui::Checkbox("Windows: one .exe", &m_targets.m_windows);
+		ImGui::Checkbox("Windows: one .exe", &m_options.m_windows);
 
 		ImGui::BeginDisabled(!m_hasMacProgram);
-		ImGui::Checkbox("Mac: a .zip with the app", &m_targets.m_mac);
+		ImGui::Checkbox("Mac: a .zip with the app", &m_options.m_mac);
 		ImGui::EndDisabled();
 		if (!m_hasMacProgram)
 			ImGui::TextDisabled("Needs the Mac program, made by GitHub: put it in mac/Game.\nSee \"Windows and Mac\" in README.md.");
-		else if (m_targets.m_mac && m_isMacProgramOld)
+		else if (m_options.m_mac && m_isMacProgramOld)
 			ImGui::TextColored({ 1.f, 0.75f, 0.35f, 1.f }, "The code changed since mac/Game was made. The Mac game will have your level,\nbut the old code: take a new one from GitHub if it matters.");
 		ImGui::Separator();
 	}

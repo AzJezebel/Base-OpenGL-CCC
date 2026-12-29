@@ -15,7 +15,7 @@ namespace UI
 	{
 	public:
 		void Draw(Resources::SceneManager& scenes, Export::GameExporter& exporter); // inside another window
-		void DrawPopup(Resources::SceneManager& scenes, Export::GameExporter& exporter); // every frame
+		void DrawPopup(Resources::SceneManager& scenes, Export::GameExporter& exporter, float editorVolume); // every frame
 		bool IsPopupOpen() const { return m_popupOpen; }
 		void ReleaseIcon() { m_iconTexture.reset(); } // before the end of OpenGL
 
@@ -25,7 +25,7 @@ namespace UI
 
 		std::string m_title;
 		bool m_withMuseum = true;
-		Export::Targets m_targets;
+		Export::Options m_options;
 		bool m_hasMacProgram = false; // read when the window opens
 		bool m_isMacProgramOld = false;
 

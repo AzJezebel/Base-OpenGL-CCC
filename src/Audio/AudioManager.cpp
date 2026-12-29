@@ -349,10 +349,12 @@ namespace Audio
 			ma_engine_set_volume(&m_engine->m_engine, m_volume * m_volume); // the ear needs much more power to hear "twice as loud"
 	}
 
-	void AudioManager::Load(const fs::path& path)
+	void AudioManager::Load(const fs::path& path, const fs::path& defaults)
 	{
 		m_path = path;
-		const std::optional<std::string> text = Core::ReadTextFile(path);
+		std::optional<std::string> text = Core::ReadTextFile(path);
+		if (!text)
+			text = Core::ReadTextFile(defaults);
 		if (!text)
 			return;
 		try

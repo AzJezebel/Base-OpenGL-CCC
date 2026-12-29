@@ -172,7 +172,7 @@ namespace Export
 	}
 
 	void GameExporter::Start(const Resources::Scene& scene, const std::string& sceneFile, const std::string& title, bool withMuseum,
-		const Resources::Pixels& icon, const Targets& targets)
+		const Resources::Pixels& icon, const Options& options)
 	{
 		if (IsBusy())
 			return;
@@ -182,11 +182,11 @@ namespace Export
 			if (!Core::IsValidFileName(title))
 				throw std::runtime_error(std::string("choose a name ") + Core::FILE_NAME_RULE);
 
-			if (targets.m_mac && !Core::FileExists(GetMacProgram()))
+			if (options.m_mac && !Core::FileExists(GetMacProgram()))
 				throw std::runtime_error("mac/Game is missing, see \"Windows and Mac\" in README.md");
 
 			Job job;
-			job.m_targets = targets;
+			job.m_options = options;
 			job.m_title = title;
 			job.m_sceneFile = sceneFile.empty() ? "level" : sceneFile;
 			job.m_folder = Core::GetExportsDir() / fs::u8path(title);
@@ -197,6 +197,11 @@ namespace Export
 			game["scene"] = job.m_sceneFile;
 			job.m_texts["game.json"] = Core::JsonToText(game);
 			job.m_texts["resources/scenes/" + job.m_sceneFile + ".json"] = Resources::SceneSerializer::ToText(scene);
+
+			Core::Json audio;
+			audio["version"] = 1;
+			audio["volume"] = Core::Round(options.m_volume);
+			job.m_texts["defaults/audio.json"] = Core::JsonToText(audio);
 
 			for (const fs::path& file : FindUsedFiles(scene))
 				job.m_files["resources/" + file.generic_u8string()] = Core::GetResourcesDir() / file;
@@ -217,7 +222,7 @@ namespace Export
 			m_nextRead = 0.0;
 			m_filesToCopy = job.m_files.size();
 			m_shared = std::make_shared<Shared>();
-			m_shared->m_isBuilt = !targets.m_windows; // nothing to compile
+			m_shared->m_isBuilt = !options.m_windows; // nothing to compile
 			std::error_code code;
 			fs::remove(GetBuildLog(), code); // the one of the last export
 			m_result = std::async(std::launch::async, [job = std::move(job), shared = m_shared]() { return Execute(job, *shared); });
@@ -302,7 +307,7 @@ namespace Export
 	{
 		try
 		{
-			const fs::path executable = job.m_targets.m_windows ? BuildRelease(shared) : fs::path();
+			const fs::path executable = job.m_options.m_windows ? BuildRelease(shared) : fs::path();
 			shared.m_isBuilt = true;
 
 			const fs::path& folder = job.m_folder;
@@ -312,9 +317,9 @@ namespace Export
 
 			const std::map<std::string, std::string> contents = ReadContents(job, shared);
 			fs::create_directories(folder);
-			if (job.m_targets.m_windows)
+			if (job.m_options.m_windows)
 				Fill(job, executable, contents);
-			if (job.m_targets.m_mac)
+			if (job.m_options.m_mac)
 				FillMac(job, contents);
 			return "";
 		}

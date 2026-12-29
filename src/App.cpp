@@ -99,7 +99,7 @@ bool App::Init()
 
 	m_input.Load(Core::GetSettingsDir() / "input.json", Core::GetDefaultsDir() / "input.json");
 	m_audio.Init(); // without sound card, the game is silent
-	m_audio.Load(Core::GetSettingsDir() / "audio.json");
+	m_audio.Load(Core::GetSettingsDir() / "audio.json", Core::GetDefaultsDir() / "audio.json");
 	InitStates();
 
 	glEnable(GL_DEPTH_TEST);
@@ -432,7 +432,7 @@ void App::DrawEditorUI()
 	if (m_playerPanel.Draw(settings, m_scenes->GetSaved().m_settings, m_input, m_audio, editing))
 		m_states.Request(editing ? AppState::PLAYING : AppState::EDITOR);
 
-	m_panel.m_exportPanel.DrawPopup(*m_scenes, m_exporter);
+	m_panel.m_exportPanel.DrawPopup(*m_scenes, m_exporter, m_audio.GetVolume());
 	if (m_panel.m_scenesPanel.DrawPopups(*m_scenes))
 		m_quit = true;
 }
