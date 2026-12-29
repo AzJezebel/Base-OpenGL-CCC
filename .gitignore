@@ -1,0 +1,10 @@
+build/
+bin/
+out/
+.vs/
+imgui.ini
+*.user
+exports/
+saves/
+_to_delete/
+mac/

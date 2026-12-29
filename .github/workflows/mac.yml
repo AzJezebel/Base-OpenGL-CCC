@@ -1,0 +1,58 @@
+# Compiles the program for macOS on a Mac of GitHub: there is no other way without having a Mac.
+# To start it: "Actions" tab of the repository > "Mac" > "Run workflow". The result is at the bottom of the page of the run.
+name: Mac
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Prepare
+        run: cmake -S . -B build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
+
+      - name: Compile
+        run: cmake --build build --target BaseOpenGL_CCC --parallel
+
+      # An empty game. Its files are added later, by the export of the editor.
+      - name: Make the .app
+        run: |
+          APP="mac/Game.app/Contents"
+          mkdir -p "$APP/MacOS" "$APP/Resources"
+          cp "bin/Release/BaseOpenGL CCC" "$APP/MacOS/Game"
+          cat > "$APP/Info.plist" <<'END'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleExecutable</key><string>Game</string>
+            <key>CFBundleIdentifier</key><string>com.baseopengl.game</string>
+            <key>CFBundleName</key><string>Game</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>CFBundleShortVersionString</key><string>1.0</string>
+            <key>LSMinimumSystemVersion</key><string>11.0</string>
+            <key>NSHighResolutionCapable</key><true/>
+          </dict>
+          </plist>
+          END
+          printf 'empty' > "$APP/Resources/game.pack"
+          codesign --force --sign - "mac/Game.app"
+
+      - name: Check
+        run: |
+          lipo -info "mac/Game.app/Contents/MacOS/Game"
+          otool -L "mac/Game.app/Contents/MacOS/Game"
+          codesign --verify --strict --verbose=2 "mac/Game.app"
+
+      # In a .tar, because the .zip of GitHub forgets that a file is a program
+      - name: Pack
+        run: tar -czf Game-mac.tar.gz -C mac Game.app
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Game-mac
+          path: Game-mac.tar.gz
