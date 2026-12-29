@@ -1,6 +1,7 @@
 #include "Export/GameExporter.h"
 
 #include "Core/Files.h"
+#include "Core/JsonFields.h"
 #include "Core/JsonFile.h"
 #include "Core/Paths.h"
 #include "Core/Platform.h"
