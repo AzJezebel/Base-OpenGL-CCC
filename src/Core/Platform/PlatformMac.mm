@@ -54,10 +54,35 @@ namespace Core::Platform
 		}
 	}
 
+	static bool s_isFullscreen = false;
+
+	// Above the Dock and the menu bar, or with the other windows. The program has only one window of its own.
+	static void SetGameAbove(bool above)
+	{
+		for (NSWindow* window in [NSApp windows])
+		{
+			if (![window isKindOfClass:[NSPanel class]])
+				[window setLevel:above ? NSMainMenuWindowLevel + 1 : NSNormalWindowLevel];
+		}
+	}
+
 	void SetFullscreen(bool fullscreen)
 	{
+		s_isFullscreen = fullscreen;
 		[NSApp setPresentationOptions:fullscreen
 			? (NSApplicationPresentationHideDock | NSApplicationPresentationHideMenuBar) : NSApplicationPresentationDefault];
+		SetGameAbove(fullscreen);
+
+		// With Cmd+Tab, the other programs must not stay hidden behind the game
+		static bool s_isWatching = false;
+		if (s_isWatching)
+			return;
+		s_isWatching = true;
+		NSNotificationCenter* center = [NSNotificationCenter defaultCenter];
+		[center addObserverForName:NSApplicationDidBecomeActiveNotification object:nil queue:nil
+			usingBlock:^(NSNotification*) { SetGameAbove(s_isFullscreen); }];
+		[center addObserverForName:NSApplicationDidResignActiveNotification object:nil queue:nil
+			usingBlock:^(NSNotification*) { SetGameAbove(false); }];
 	}
 
 	void ShowError(const std::string& message)
@@ -88,12 +113,13 @@ namespace Core::Platform
 			[panel setAllowedContentTypes:@[ UTTypePNG, UTTypeJPEG, UTTypeBMP ]];
 			[panel setAllowsMultipleSelection:NO];
 			[panel setCanChooseDirectories:NO];
-			[panel setLevel:[game level] + 1]; // above a game in full screen
+			SetGameAbove(false); // or it hides this window
 
 			const bool isChosen = [panel runModal] == NSModalResponseOK;
 			std::filesystem::path file;
 			if (isChosen && [[panel URL] path] != nil)
 				file = std::filesystem::u8path([[[panel URL] path] UTF8String]);
+			SetGameAbove(s_isFullscreen);
 			[game makeKeyAndOrderFront:nil];
 			return file;
 		}
